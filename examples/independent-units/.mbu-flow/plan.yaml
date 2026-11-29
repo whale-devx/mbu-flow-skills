@@ -20,8 +20,8 @@ units:
   requirements:
   - REQ-001
   acceptance_criteria:
-  - Valid records are accepted
-  - Invalid records produce a structured error
+  - Construct a record containing the supplied string id and value.
+  - Reject a non-string id with a RecordError identifying the id field.
   test_commands:
   - python -m unittest discover -s tests/part1
   test_double: tests/part1/fixture.json
@@ -40,8 +40,8 @@ units:
   requirements:
   - REQ-002
   acceptance_criteria:
-  - Valid records are accepted
-  - Invalid records produce a structured error
+  - Return the value of a valid input record unchanged.
+  - Reject a missing value with a RecordError identifying the value field.
   test_commands:
   - python -m unittest discover -s tests/part2
   test_double: tests/part2/fixture.json
@@ -62,8 +62,9 @@ units:
   requirements:
   - REQ-003
   acceptance_criteria:
-  - Valid records are accepted
-  - Invalid records produce a structured error
+  - Encode one newline-terminated JSON line even when the value contains a newline.
+  - Decoding the line must reproduce the complete record including nested extension fields.
+  - Reject a non-object input with a RecordError identifying the record field.
   test_commands:
   - python -m unittest discover -s tests/part3
   test_double: tests/part3/fixture.json
