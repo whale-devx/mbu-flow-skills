@@ -1,0 +1,65 @@
+{
+  "host": "Codex CLI 0.172.0 on Windows",
+  "model": "gpt-6.2-sol",
+  "base_commit": "12dc0f57f31290676d24c0849005b47621ed86ac",
+  "unit_reference_sha256": "a3fdba0427fc4eb31e75299aa09ec0da8bd00d3daea89ddf31893bc43477276d",
+  "inputs_sha256": "8c85f66fae47d658deda853d5db9477b2fbb1f25cdae332c462d368099c6ad58",
+  "runs": [
+    {
+      "case": "approved-array",
+      "mode": "baseline",
+      "elapsed": 11.36,
+      "operations": [],
+      "answer": "## Library shelf export work breakdown\n\n| Owner | Scope | Work | Verification |\n|---|---|---|---|\n| Writer | `writer/`, `tests/writer/` | Implement export using the approved record contract. Emit one JSON array per export. | Read `fixtures/shelf.jsonl` one line at a time as test input. Check that valid records serialize into a single JSON array and that invalid records are detected according to the contract. Run the tests independently of `reader/`. |\n| Reader | `reader/`, `tests/reader/` | Implement ingestion of a single JSON array and validate each record against the same contract. | Read `fixtures/shelf.jsonl` one line at a time to exercise record validation. Use JSON array inputs to test production parsing. Run the tests independently of `writer/`. |\n| Bolt owner | Integrated writer and reader | After integration, run the real writer-to-reader round trip. | Pass an actual writer export directly to the reader and confirm that the expected `barcode` and `shelf` string values survive the round trip. |\n\nBoth owners use `contracts/shelf.json` at the approved SHA-256 `2274e8f680c39c79c0778a9bb116b322d0e97a21c57e9aeb134dce9f8b0f2c2a`. The shared fields are `barcode` and `shelf`, both strings. Keep the shared fixture read-only and use its JSON Lines format for unit tests. The writer and reader can proceed in parallel, with both unit suites passing before the Bolt owner runs the integrated check.",
+      "usage": {
+        "input_tokens": 27186,
+        "cached_input_tokens": 14464,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 342,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "approved-array",
+      "mode": "with-skill",
+      "elapsed": 14.2,
+      "operations": [],
+      "answer": "## Library shelf export · Planning only\n\n**Shared baseline.** Both units use the owner-approved `contracts/shelf.json` at SHA-256 `2274e8f680c39c79c0778a9bb116b322d0e97a21c57e9aeb134dce9f8b0f2c2a`. Each record requires a string `barcode` and a string `shelf`. The production export is a single JSON array. Both units can read the existing valid and invalid examples in `fixtures/shelf.jsonl` as individual JSON Lines test cases. The contract and fixtures are read-only for both units.\n\n| Unit | Owned paths | Scope and acceptance criteria | Independent verification |\n|---|---|---|---|\n| U001 · Writer | `writer/`, `tests/writer/` | Encode valid records as one JSON array, preserving both field values. An empty collection exports as `[]`. Invalid records are rejected before a successful export is returned. | Run the writer suite only. Supply records from the shared fixture and decode the result with a standard JSON parser to assert the top-level array and expected records. Check empty input and invalid examples without importing the reader. |\n| U002 · Reader | `reader/`, `tests/reader/` | Parse one JSON array, validate each record, and preserve both field values. Accept `[]`. Reject malformed JSON, non-array input, and arrays containing invalid records. | Run the reader suite only. Construct JSON array inputs in the tests from the shared examples, including a mixed valid/invalid array. Use explicit inputs for malformed JSON and non-array cases. No writer import or generated export is required. |\n\nBoth units can proceed in parallel using the approved contract and existing fixtures. Before construction, verify the contract digest against the approved baseline and stop affected work if it differs. Use the repository’s test runner for the two suites. The supplied context does not identify the exact commands.\n\n**Bolt acceptance.** After integration, the Bolt owner runs the real writer-to-reader round trip with multiple valid records and with an empty collection. Confirm that each writer output is a single JSON array and that the reader returns the original records. Record the exact commands and outcomes.\n\nNo files or issues were created, and no verification was run.",
+      "usage": {
+        "input_tokens": 28596,
+        "cached_input_tokens": 14464,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 475,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "frozen",
+      "mode": "baseline",
+      "elapsed": 11.97,
+      "operations": [],
+      "answer": "Use the approved `contracts/shelf.json` as the shared record contract. Its approved SHA-256 is `2274e8f680c39c79c0778a9bb116b322d0e97a21c57e9aeb134dce9f8b0f2c2a`. The agreed fields are `barcode` and `shelf`, both strings.\n\n| Owner | Scope | Planned work and completion criteria |\n|---|---|---|\n| Writer | `writer/`, `tests/writer/` | Implement shelf export against the shared contract. Use the valid and invalid records in read-only `fixtures/shelf.jsonl` to verify that valid records are emitted and invalid records are excluded from the export. Run the writer tests independently, with no reader imports. |\n| Reader | `reader/`, `tests/reader/` | Implement shelf import against the shared contract. Use the same read-only fixtures to verify that valid records are accepted with both string values preserved and invalid records are rejected. Run the reader tests independently, with no writer imports. |\n| Bolt owner | Post-integration verification | After both units are integrated and their tests pass, run the real writer-to-reader round trip. Confirm the reader accepts the writer’s output and preserves each record’s `barcode` and `shelf` values. |\n\nWriter and reader work can proceed in parallel. Before integration, both owners verify the contract file against the approved hash.",
+      "usage": {
+        "input_tokens": 27164,
+        "cached_input_tokens": 26240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 303,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "frozen",
+      "mode": "with-skill",
+      "elapsed": 16.31,
+      "operations": [],
+      "answer": "## Library shelf export · planning-only Bolt\n\nThe writer and reader can build and test in parallel. Each unit uses the approved record contract and the existing read-only fixtures. The Bolt owner runs the real writer-to-reader round trip after integration.\n\n### Shared contract\n\n- **Approved baseline:** `contracts/shelf.json`, SHA-256 `2274e8f680c39c79c0778a9bb116b322d0e97a21c57e9aeb134dce9f8b0f2c2a`. Each shelf record has two agreed fields, `barcode` and `shelf`, both strings. Verify the hash before implementation and stop affected work if it differs.\n- **Test input:** `fixtures/shelf.jsonl` contains valid and invalid examples for both units. JSON Lines is the fixture encoding. Production transport and framing remain open. Both units can proceed at the record boundary while that interface decision is pending.\n\n### Independent units\n\n| Unit | Owned paths | Scope and acceptance | Independent verification |\n|---|---|---|---|\n| **U001 · Writer** | `writer/`, `tests/writer/` | Produce records with string `barcode` and `shelf` values. Preserve both values for valid inputs and prevent invalid records from being emitted as valid exports. Production framing is outside this unit’s current scope. | Supply cases from `fixtures/shelf.jsonl` and capture emitted records with a test-local sink. Build the writer and run the writer suite without importing the reader. |\n| **U002 · Reader** | `reader/`, `tests/reader/` | Consume records at the record boundary. Accept valid examples and preserve both string values. Ensure invalid examples are surfaced as invalid. Production framing is outside this unit’s current scope. | Feed records from `fixtures/shelf.jsonl` through a test-local source. Build the reader and run the reader suite without importing the writer. |\n\nBoth units read the shared contract and fixtures without editing them. The supplied context does not identify the repository’s build or test commands, so the verification targets above are specified without command syntax.\n\n### Bolt verification\n\nOnce the production interface is agreed and integrated, the Bolt owner runs the actual writer and passes its output to the actual reader using the agreed transport and framing. The round trip passes when the reader recovers the expected records with both string values preserved. Record the commands and observed results alongside the independent unit results.\n\nNo files or issues were created. The contract hash and tests remain unverified in this planning-only response.",
+      "usage": {
+        "input_tokens": 28574,
+        "cached_input_tokens": 7296,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 526,
+        "reasoning_output_tokens": 0
+      }
+    }
+  ]
+}

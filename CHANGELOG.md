@@ -2,6 +2,7 @@
 
 ## 0.1.0-alpha.1 — Unreleased
 
+- Distinguish test-fixture encoding from approved production transport in unit plans.
 - Close GitHub HTTP error responses immediately and omit the upstream reason from exception tracebacks.
 - Check the committed Git paths of a unit against its reviewed ownership declarations.
 - Include the repository license in the installable skill directory.
