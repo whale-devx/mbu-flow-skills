@@ -160,10 +160,10 @@ def main(argv: list[str] | None = None) -> int:
                 client = GitHubClient(token)
                 output = (apply_tickets(plan, policy, root, client) if args.apply
                           else reconcile(ticket_payloads(plan), client.list_issues(plan["repository"])))
-        print(json.dumps(output, indent=2, ensure_ascii=False))
+        print(json.dumps(output, indent=2))
         return 0
     except (FlowError, OSError, UnicodeError, sqlite3.Error) as exc:
-        print(json.dumps({"error": str(exc)}, ensure_ascii=False), file=sys.stderr)
+        print(json.dumps({"error": str(exc)}), file=sys.stderr)
         return 2
 
 
