@@ -61,3 +61,14 @@ Both Git checkouts contained the independent-units example, an unstaged README e
 | U001 and U002 files | 1 | Both changed paths, with only the U002 file outside ownership |
 
 Before-and-after comparisons covered Git index entries, unstaged tracked diffs, status including untracked files, refs and the bytes of the second new file. They matched in each checkout. The [recorded answers and helper reports](hermes-staged-trial.json) cover one draw per condition on a shared inference runtime. The trial used explicit skill selection and local operations.
+
+## Planning a CSV handoff on OpenCode and local Qwen3
+
+Four fresh OpenCode 1.19.6 sessions used Ollama 0.40.19 and Qwen3 4B Instruct 2507 Q4_K_M on Windows with a 16,384-token context. Each session explicitly loaded the project copy of MBUFlow and read a synthetic contract. The host allowed only skill loading and reading. The request asked for a parallel implementation decision, its reason and an integration check within 100 words.
+
+| Contract state | Original instructions | Revised planning instructions |
+| --- | --- | --- |
+| Unagreed CSV columns, encoding and missing-value policy | Blocked parallel implementation and identified the missing agreement. Omitted the requested integration check. | Again blocked implementation and omitted a conditional integration check. |
+| Accepted CSV format, separate write paths and a shared example | Allowed parallel work and restated that the rules were defined. | Allowed parallel work and identified the observable requirement that an empty name parse as missing. |
+
+The revision asks for producer output, consumer behavior and an expected result. The accepted-case answer improved from a general assurance to one verifiable assertion. It still omitted a full exporter-to-reader round trip. All four sessions exited successfully and preserved both Git status and contract contents. No integration test was executed. The [contracts, observed tool calls and complete answers](opencode-contract-trial.json) cover one draw per condition and one model.

@@ -32,6 +32,9 @@ once an operator has approved a policy covering those exact actions.
    [documentation](references/DOCUMENTATION.md). Do not turn every small bug into a full PRD.
 2. **Contract freeze.** Agree public APIs, schemas, fixtures, errors and shared ownership.
    Record the exact SHA-256 baseline. A hash records bytes, not human approval.
+   In a planning decision, describe how to test the handoff: identify what the producer
+   emits, what the consumer must do with it, and the expected result. If the contract
+   is unsettled, make the check conditional on an agreed fixture.
 3. **Independent Units.** Use [unit design](references/UNITS.md). Each unit must develop
    and test without another unit's unfinished implementation. Require disjoint write
    paths, ready fixtures, acceptance criteria and tests. Replan or merge inseparable work.
