@@ -8,6 +8,8 @@ Each unit needs an objective, requirements, scope/exclusions, owned paths, basel
 acceptance criteria, independently available test doubles and verification commands.
 A unit can have multiple tickets. Task ordering inside that unit is allowed.
 
+Distinguish the record schema, the representation used by test fixtures, and the production transport. A fixture filename or encoding only describes the test input. Use the transport specified by the approved interface. If framing is unspecified, leave that decision open and identify which work can proceed against the agreed record schema.
+
 Use literal paths (`src/auth/`, `tests/auth/`, `docs/auth.md`), not glob expressions.
 Ownership is conservatively case-insensitive: a directory conflicts with all descendants.
 Avoid concurrent edits to manifests, lockfiles, shared route registries, generated APIs,
