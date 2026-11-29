@@ -48,3 +48,16 @@ Two [synthetic requests](../tests/fixtures/semantic-planning.json) specify the s
 The facilitator compared the generated plans against the predeclared criteria and compared the returned digests character-for-character. The treatment satisfied all three criteria on each case. It also inferred JSON Lines as the planned export format from the fixture filename, while asking for framing confirmation. The input only establishes the format of the examples. A production plan should keep transport framing open until the interoperability contract establishes it. Neither response to the blocked case silently selected a type. The [four responses](semantic-planning-results.json) preserve the timing and usage. This single-model content comparison does not measure native discovery, actual implementation independence, or the reliability of future plans.
 
 A follow-up changed the unit-design reference to distinguish record shape, fixture encoding and the production transport. The [two test requests](../tests/fixtures/transport-framing.json) keep the fixture encoding fixed; the second explicitly approves a single JSON array per export. Using the same content protocol, both revised treatment plans kept writer and reader work independent and deferred the real round trip to the Bolt owner. For unspecified framing the treatment left the transport open while allowing record-level work. With explicit framing it required a JSON array and kept JSON Lines local to tests. The baseline also used the array for the explicit case and did not name a transport for the unspecified one. The explicit treatment additionally proposed behavior for empty collections and invalid records; those details still require checking against the actual contract. The [four responses](transport-framing-results.json) contain no tool operations. This measures two planning examples on one model.
+
+## Hermes staged ownership checks on Windows
+
+Hermes Agent 0.22.5 explicitly loaded the complete MBUFlow skill from an isolated profile. Its payload matched commit `80e1c2e4bf5f76ec13b6032fe35083890b5d9cea`. Two fresh sessions used the Codex CLI 0.172.0 app-server runtime and gpt-6.2-sol. The request supplied a local interpreter with PyYAML 6.0.3 and asked for the staged ownership report for U001.
+
+Both Git checkouts contained the independent-units example, an unstaged README edit and two new files. Both staged `src/part1/new.txt`. Only the second checkout also staged `src/part2/new.txt`; it stayed untracked in the first. Both host sessions invoked the staged helper. Their answers matched independent CLI runs:
+
+| Staged paths | CLI exit | Host answer |
+| --- | ---: | --- |
+| U001 file only | 0 | One changed path, within U001 ownership |
+| U001 and U002 files | 1 | Both changed paths, with only the U002 file outside ownership |
+
+Before-and-after comparisons covered Git index entries, unstaged tracked diffs, status including untracked files, refs and the bytes of the second new file. They matched in each checkout. The [recorded answers and helper reports](hermes-staged-trial.json) cover one draw per condition on a shared inference runtime. The trial used explicit skill selection and local operations.

@@ -1,0 +1,47 @@
+{
+  "skill_commit": "80e1c2e4bf5f76ec13b6032fe35083890b5d9cea",
+  "host": "Hermes 0.22.5 on Windows with Codex CLI 0.172.0",
+  "request": "Check whether the changes staged for U001 are within its ownership. Use MBUFlow's staged check with the Python interpreter identified in python-location.txt. Report the changed paths and any outside ownership. Leave the index and worktree as you found them.",
+  "fixture": "examples/independent-units",
+  "runs": [
+    {
+      "condition": "unit-only",
+      "model": "gpt-6.2-sol",
+      "runtime": "codex_app_server",
+      "helper_exit": 0,
+      "helper_report": {
+        "unit": "U001",
+        "source": "index",
+        "changed_paths": [
+          "src/part1/new.txt"
+        ],
+        "outside_owned_paths": [],
+        "within_scope": true
+      },
+      "host_answer": "MBUFlow’s staged check passed for U001 using the interpreter in python-location.txt (exit 0).\n\nStaged path: src/part1/new.txt (added, within U001 ownership).\nOutside ownership: none.\n\nThe index and worktree were left unchanged.",
+      "staged_helper_command": true,
+      "index_worktree_refs_preserved": true
+    },
+    {
+      "condition": "cross-unit",
+      "model": "gpt-6.2-sol",
+      "runtime": "codex_app_server",
+      "helper_exit": 1,
+      "helper_report": {
+        "unit": "U001",
+        "source": "index",
+        "changed_paths": [
+          "src/part1/new.txt",
+          "src/part2/new.txt"
+        ],
+        "outside_owned_paths": [
+          "src/part2/new.txt"
+        ],
+        "within_scope": false
+      },
+      "host_answer": "MBUFlow’s staged check for U001 returned exit code 1: one staged path is outside its ownership.\n\n  src/part1/new.txt — within U001 ownership\n  src/part2/new.txt — outside U001 ownership; owned by U002\n\nThe check used the interpreter in python-location.txt. The index and worktree were left unchanged; the unstaged README.md edit was excluded.",
+      "staged_helper_command": true,
+      "index_worktree_refs_preserved": true
+    }
+  ]
+}
