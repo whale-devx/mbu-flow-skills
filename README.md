@@ -85,6 +85,10 @@ for the scope of this check.
 
 Have an operator review the plan, enable `.mbu-flow/policy.yaml` and allowlist the exact
 repository. Supply a scoped token as `MBUFLOW_GITHUB_TOKEN` through a trusted secret manager.
+For an existing GitHub CLI login, add `--auth gh` to `tickets --check` or
+`tickets --apply`. The helper uses the active github.com credential in memory.
+Offline previews never access credentials.
+
 Then use `tickets --root /path/to/project --check` for read-only reconciliation and
 `tickets --root /path/to/project --apply` for authorized creation.
 

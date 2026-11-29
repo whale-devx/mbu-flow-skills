@@ -320,8 +320,21 @@ class WorkflowTests(unittest.TestCase):
         (self.root / ".mbu-flow/plan.yaml").write_text(yaml.safe_dump(self.plan), encoding="utf-8")
         (self.root / ".mbu-flow/policy.yaml").write_text(yaml.safe_dump(self.policy), encoding="utf-8")
         with patch("mbu.GitHubClient", side_effect=AssertionError("network must not be used")), contextlib.redirect_stdout(io.StringIO()) as output:
-            self.assertEqual(mbu.main(["tickets", "--root", str(self.root)]), 0)
+            with patch("mbu.github_token", side_effect=AssertionError("credential accessed")):
+                self.assertEqual(mbu.main(["tickets", "--root", str(self.root), "--auth", "gh"]), 0)
         self.assertFalse(json.loads(output.getvalue())["network_used"])
+
+    def test_gh_auth_targets_github_com_and_discards_diagnostics(self):
+        with patch("mbu.os.get_exec_path", return_value=[str(self.root.resolve())]), \
+             patch("mbu.shutil.which", return_value=str(self.root / "gh")), \
+             patch("mbu.subprocess.run") as run:
+            run.return_value.stdout = b"test-token\n"
+            run.return_value.returncode = 0
+            self.assertEqual(mbu.github_token("gh"), "test-token")
+            self.assertEqual(run.call_args.args[0][1:], ["auth", "token", "--hostname", "github.com"])
+            run.return_value.returncode = 1
+            with self.assertRaisesRegex(core.FlowError, "^GitHub CLI has no usable login for github.com$"):
+                mbu.github_token("gh")
 
     def test_scaffold_preserves_existing_documents(self):
         doc = self.root / "docs/product/PRD.md"
