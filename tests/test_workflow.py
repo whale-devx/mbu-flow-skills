@@ -417,10 +417,14 @@ class TransportTests(unittest.TestCase):
     def test_http_error_is_sanitized_and_not_retried(self):
         from unittest.mock import Mock
         opener = Mock()
-        opener.open.side_effect = urllib.error.HTTPError("https://api.github.com", 403, "sensitive detail", {}, None)
+        body = io.BytesIO(b"private upstream response")
+        opener.open.side_effect = urllib.error.HTTPError("https://api.github.com", 403, "sensitive detail", {}, body)
         client = ticketing.GitHubClient("test-secret", opener=opener)
         with self.assertRaises(core.FlowError) as error:
             client.request("POST", "example/project", "", {"title": "x"})
+        self.assertTrue(body.closed)
+        self.assertTrue(error.exception.__suppress_context__)
+        self.assertIsNone(error.exception.__cause__)
         self.assertNotIn("sensitive", str(error.exception))
         self.assertNotIn("test-secret", str(error.exception))
         self.assertEqual(opener.open.call_count, 1)

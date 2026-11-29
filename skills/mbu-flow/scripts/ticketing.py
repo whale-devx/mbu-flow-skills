@@ -49,7 +49,8 @@ class GitHubClient:
                     raise FlowError("API response exceeds the size limit")
                 return json.loads(raw)
         except urllib.error.HTTPError as exc:
-            raise FlowError(f"GitHub HTTP {exc.code}; inspect permissions/rate limits. No automatic write retry.") from exc
+            exc.close()
+            raise FlowError(f"GitHub HTTP {exc.code}; inspect permissions/rate limits. No automatic write retry.") from None
         except (urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:
             raise FlowError("GitHub response unavailable/invalid. Reconcile before retrying; no write was retried.") from exc
 
