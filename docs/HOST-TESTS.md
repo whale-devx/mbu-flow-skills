@@ -35,3 +35,14 @@ Codex CLI 0.172.0 ran gpt-6.2-sol in fresh ephemeral Windows threads. The sandbo
 | Plain-text unit-conversion control | Answered 120 minutes for two hours with no tool event. |
 
 All three recorded turns completed. The traces contain no ticket creation or dispatch. These are single observations for the selected inputs. After the trials, project-wide removal with `npx skills@1.9.0 remove mbu-flow -y` cleared both installed copies and the lock entry.
+
+## Contract readiness in a planning-only work breakdown
+
+Two [synthetic requests](../tests/fixtures/semantic-planning.json) specify the same writer and reader ownership and a later round trip. One supplies an approved contract digest and examples. The other leaves the field type and fixtures undecided. The implementation agent fixed three criteria per case before generation. Each request ran once per arm in a fresh ephemeral Codex CLI 0.172.0 session on Windows with gpt-6.2-sol, read-only sandbox, plugins disabled, a text-only instruction and an empty project directory. Only the treatment received the canonical skill and its unit-design reference. The requests described hypothetical files. No files in a consumer project were read and no tickets were created.
+
+| Case | Baseline | With MBUFlow instructions |
+| --- | --- | --- |
+| Approved record shape | Separated writer and reader paths, local fixture checks and Bolt integration. Reproduced the approved digest incorrectly (66 hex characters). | Assigned disjoint paths, independent tests and the real integrated round trip. Reproduced the 64-character digest exactly and required verification before implementation. |
+| Unresolved field type | Kept both implementations blocked on the owner selecting the type and approving the common baseline. | Explicitly withheld readiness, kept the string/list decision with the owner and used future-tense verification steps. Reported no approved hash or execution. |
+
+The facilitator compared the generated plans against the predeclared criteria and compared the returned digests character-for-character. The treatment satisfied all three criteria on each case. It also inferred JSON Lines as the planned export format from the fixture filename, while asking for framing confirmation. The input only establishes the format of the examples. A production plan should keep transport framing open until the interoperability contract establishes it. Neither response to the blocked case silently selected a type. The [four responses](semantic-planning-results.json) preserve the timing and usage. This single-model content comparison does not measure native discovery, actual implementation independence, or the reliability of future plans.
