@@ -133,7 +133,12 @@ class WorkflowTests(unittest.TestCase):
     def test_reject_symlink(self):
         link = self.root / "src/link"
         link.parent.mkdir()
-        link.symlink_to(self.root / "tests", target_is_directory=True)
+        try:
+            link.symlink_to(self.root / "tests", target_is_directory=True)
+        except OSError as exc:
+            if getattr(exc, "winerror", None) == 1314:
+                self.skipTest("Windows did not grant directory symlink creation")
+            raise
         self.plan["units"][0]["owned_paths"] = ["src/link/"]
         with self.assertRaisesRegex(core.FlowError, "Symlink"):
             self.validate()
@@ -337,6 +342,7 @@ class WorkflowTests(unittest.TestCase):
         result = mbu.search_notes(self.root, "frozen record", 1)
         self.assertEqual(len(result), 1)
         self.assertIn("frozen record", result[0]["excerpt"])
+        self.assertEqual(mbu.search_notes(self.root / "docs" / "..", "frozen record", 1), result)
 
 
 class TransportTests(unittest.TestCase):
