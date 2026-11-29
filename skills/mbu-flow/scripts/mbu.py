@@ -5,7 +5,9 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import shutil
 import sqlite3
+import subprocess
 import sys
 from pathlib import Path
 
@@ -79,6 +81,33 @@ def search_notes(root: Path, query: str, limit: int) -> list[dict]:
     return sorted(results, key=lambda item: (-item["score"], item["path"]))[:limit]
 
 
+def github_token(auth: str) -> str:
+    if auth == "env":
+        return os.environ.get("MBUFLOW_GITHUB_TOKEN", "")
+    # Resolve from absolute PATH entries so a project-local gh cannot shadow the CLI.
+    name = "gh.exe" if os.name == "nt" else "gh"
+    for directory in os.get_exec_path():
+        if not Path(directory).is_absolute() or Path(directory).resolve() == Path.cwd().resolve():
+            continue
+        executable = shutil.which(str(Path(directory) / name))
+        if executable:
+            break
+    else:
+        raise FlowError("GitHub CLI is unavailable on PATH")
+    try:
+        result = subprocess.run(
+            [executable, "auth", "token", "--hostname", "github.com"],
+            stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+            timeout=10, check=False,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        raise FlowError("Could not read the GitHub CLI login for github.com") from None
+    token = result.stdout.strip()
+    if result.returncode or not token or not token.isascii() or any(c <= 32 or c >= 127 for c in token):
+        raise FlowError("GitHub CLI has no usable login for github.com")
+    return token.decode("ascii")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="MBUFlow: Mob, Bolt & Unit workflow helpers (alpha)")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -100,6 +129,8 @@ def main(argv: list[str] | None = None) -> int:
             sub.add_argument("--base", required=True, help="Local ancestor commit or ref")
             sub.add_argument("--head", default="HEAD", help="Local tip to compare (default: HEAD)")
         if command == "tickets":
+            sub.add_argument("--auth", choices=("env", "gh"), default="env",
+                             help="Credential source for live GitHub operations (default: env)")
             mode = sub.add_mutually_exclusive_group()
             mode.add_argument("--check", action="store_true", help="Read GitHub and reconcile; no remote writes")
             mode.add_argument("--apply", action="store_true", help="Create missing tickets under approved policy")
@@ -123,7 +154,7 @@ def main(argv: list[str] | None = None) -> int:
             elif not args.apply and not args.check:
                 output = {"mode": "offline-preview", "network_used": False, "tickets": ticket_payloads(plan)}
             else:
-                token = os.environ.get("MBUFLOW_GITHUB_TOKEN", "")
+                token = github_token(args.auth)
                 if args.apply and not token:
                     raise FlowError("Set MBUFLOW_GITHUB_TOKEN through your trusted secret manager; do not put it in files")
                 client = GitHubClient(token)

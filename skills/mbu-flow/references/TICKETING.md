@@ -8,6 +8,10 @@ approval prompt. Never self-enable a policy or widen scope. A GitHub fine-graine
 needs issue read/write access for the allowlisted repository, not repository administration.
 Supply it through `MBUFLOW_GITHUB_TOKEN`; never save it to documents, YAML or logs.
 
+For an existing GitHub CLI login, add `--auth gh` to `tickets --check` or
+`tickets --apply`. The helper uses the active github.com credential in memory.
+Offline previews never access credentials.
+
 The alpha supports GitHub.com list/create only. It does not update, close, assign, label,
 link sub-issues, change Projects fields, transition Jira, merge or deploy. Unknown schema
 fields/providers are rejected instead of being silently ignored. MCP-enabled agents can
