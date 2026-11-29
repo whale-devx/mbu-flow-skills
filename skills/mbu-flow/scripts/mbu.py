@@ -126,8 +126,10 @@ def main(argv: list[str] | None = None) -> int:
         sub.add_argument("--policy", default=".mbu-flow/policy.yaml")
         if command == "check-changes":
             sub.add_argument("--unit", required=True, help="Unit ID from the validated plan")
-            sub.add_argument("--base", required=True, help="Local ancestor commit or ref")
-            sub.add_argument("--head", default="HEAD", help="Local tip to compare (default: HEAD)")
+            source = sub.add_mutually_exclusive_group(required=True)
+            source.add_argument("--base", help="Local ancestor commit or ref")
+            source.add_argument("--staged", action="store_true", help="Compare the index with HEAD before committing")
+            sub.add_argument("--head", help="Local tip to compare with --base (default: HEAD)")
         if command == "tickets":
             sub.add_argument("--auth", choices=("env", "gh"), default="env",
                              help="Credential source for live GitHub operations (default: env)")
@@ -148,7 +150,9 @@ def main(argv: list[str] | None = None) -> int:
             if args.command == "validate":
                 output = report
             elif args.command == "check-changes":
-                output = check_changes(root, plan, args.unit, args.base, args.head)
+                if args.staged and args.head is not None:
+                    raise FlowError("--head cannot be used with --staged")
+                output = check_changes(root, plan, args.unit, args.base, "HEAD" if args.head is None else args.head)
                 print(json.dumps(output, indent=2))
                 return 0 if output["within_scope"] else 1
             elif not args.apply and not args.check:

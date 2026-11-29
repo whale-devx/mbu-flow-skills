@@ -40,10 +40,10 @@ class ChangedPathTests(unittest.TestCase):
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text("fixture content", encoding="utf-8")
 
-    def report(self, *args, code=0):
+    def report(self, *args, code=0, staged=False):
         result = subprocess.run(
             [sys.executable, str(CLI), "check-changes", "--root", str(self.root),
-             "--unit", "U001", "--base", self.base, *args],
+             "--unit", "U001", *(["--staged"] if staged else ["--base", self.base]), *args],
             capture_output=True, text=True, encoding="utf-8", env=self.env,
         )
         self.assertEqual(result.returncode, code, result.stdout + result.stderr)
@@ -76,6 +76,46 @@ class ChangedPathTests(unittest.TestCase):
         self.assertFalse(result["within_scope"])
         self.assertCountEqual(result["changed_paths"], [old, new])
         self.assertEqual(result["outside_owned_paths"], [old])
+
+    def test_staged_rename_and_copy_only_report_changed_index_paths(self):
+        old = "src/part2/old"
+        new = "src/part1/new"
+        self.change(old)
+        self.commit()
+        self.change(new)
+        self.git("add", new)
+        self.change("untracked.txt")
+        self.change("README.md")
+        self.assertEqual(self.report(staged=True)["changed_paths"], [new])
+        self.git("rm", old)
+        before = self.git("status", "--porcelain")
+        result = self.report(staged=True, code=1)
+        self.assertEqual(result["source"], "index")
+        self.assertCountEqual(result["changed_paths"], [old, new])
+        self.assertEqual(result["outside_owned_paths"], [old])
+        self.assertEqual(self.git("status", "--porcelain"), before)
+        self.assertIn("error", self.report("--head", "HEAD", staged=True, code=2))
+
+    def test_staged_first_commit_and_unmerged_index(self):
+        # Start with an empty branch and keep the reviewed plan in the worktree.
+        self.git("checkout", "--orphan", "pending")
+        self.git("read-tree", "--empty")
+        name = "src/part1/pending.txt"
+        self.change(name)
+        self.git("add", name)
+        self.assertEqual(self.report(staged=True)["changed_paths"], [name])
+
+        self.git("commit", "-qm", "first pending change")
+        self.git("switch", "-c", "other")
+        path = self.root / name
+        path.write_text("other version", encoding="utf-8")
+        self.git("commit", "-qam", "other")
+        self.git("switch", "pending")
+        path.write_text("pending version", encoding="utf-8")
+        self.git("commit", "-qam", "pending")
+        with self.assertRaises(subprocess.CalledProcessError):
+            self.git("merge", "other")
+        self.assertIn("conflicts", self.report(staged=True, code=2)["error"])
 
     def test_unknown_unit_bad_ref_and_reversed_range(self):
         for args in (("--unit", "U999"), ("--head", "does-not-exist"), ("--base", "")):

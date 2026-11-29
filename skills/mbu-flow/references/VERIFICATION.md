@@ -27,7 +27,11 @@ to be an ancestor of the head, and compares their endpoint trees. A moved
 file counts as a deletion and an addition. Names match literally and
 case-sensitively at path-component boundaries. An empty diff is in scope.
 
-Only committed paths appear. Staged, unstaged, untracked and intermediate
+In commit mode only committed paths appear. Staged, unstaged, untracked and intermediate
 changes later reverted are outside this check. An in-scope result says nothing
 about file contents, ownership approval, semantic independence or test success.
 Use a trusted plan when reviewing contributions. The command uses local Git objects and leaves the current branch and files untouched.
+
+## Check staged changes before committing
+
+Run `check-changes --root <project> --unit U001 --staged` to compare the Git index with HEAD. In a repository awaiting its first commit, Git compares against an empty tree. A copy adds only its destination when the source is unchanged. A rename checks both paths. Unstaged edits and untracked files are excluded. Resolve index conflicts before using this mode. The report identifies its source as `index`; rerun after staging more changes. Both modes use exit 0 for in-scope changes, 1 for out-of-scope paths and 2 for invalid input.
