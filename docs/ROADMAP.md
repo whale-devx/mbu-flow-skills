@@ -18,8 +18,9 @@ Validate actual Skills CLI installation and a harness compatibility matrix; run 
 live GitHub create/repeat/timeout scenario in a disposable repository with explicit authority.
 The [independence cases](../tests/fixtures/independence.json) exercise declared dependencies,
 write overlap and spec/fixture ownership through the CLI and compare project files before and after.
-Extend this corpus with semantic decomposition assessments. Define executable provider/consumer contracts for
-independence, decomposition quality and unintended side effects before expanding automation.
+The [record example](../examples/independent-units/README.md) exercises a frozen executable
+contract with a provider, consumer and archive in isolation. Extend the corpus with
+semantic decomposition and integration assessments before expanding automation.
 
 ## Future independent boundaries
 
