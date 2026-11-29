@@ -14,7 +14,7 @@ are baselined; roadmap rows are not falsely advertised as immediately parallel t
 
 ## Next acceptance work
 
-Validate actual Skills CLI installation and a harness compatibility matrix; run a controlled
+The [Windows project installation and host checks](HOST-TESTS.md) cover the public package, both helper copies and project discovery. Extend the live host matrix and run a controlled
 live GitHub create/repeat/timeout scenario in a disposable repository with explicit authority.
 The [independence cases](../tests/fixtures/independence.json) exercise declared dependencies,
 write overlap and spec/fixture ownership through the CLI and compare project files before and after.
