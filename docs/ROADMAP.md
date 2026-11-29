@@ -16,7 +16,9 @@ are baselined; roadmap rows are not falsely advertised as immediately parallel t
 
 Validate actual Skills CLI installation and a harness compatibility matrix; run a controlled
 live GitHub create/repeat/timeout scenario in a disposable repository with explicit authority.
-Then define executable provider/consumer contracts and a structured evaluation corpus for
+The [independence cases](../tests/fixtures/independence.json) exercise declared dependencies,
+write overlap and spec/fixture ownership through the CLI and compare project files before and after.
+Extend this corpus with semantic decomposition assessments. Define executable provider/consumer contracts for
 independence, decomposition quality and unintended side effects before expanding automation.
 
 ## Future independent boundaries
