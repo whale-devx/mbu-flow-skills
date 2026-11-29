@@ -2,6 +2,8 @@
 
 ## 0.1.0-alpha.1 — Unreleased
 
+- Reject non-finite numbers in the example archive before emitting JSON Lines and cover Unicode line separators in its isolated round-trip test.
+
 - Check staged paths against unit ownership before committing with `check-changes --staged`.
 - Distinguish test-fixture encoding from approved production transport in unit plans.
 - Close GitHub HTTP error responses immediately and omit the upstream reason from exception tracebacks.
