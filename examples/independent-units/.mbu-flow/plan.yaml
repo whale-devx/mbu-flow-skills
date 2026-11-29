@@ -64,6 +64,7 @@ units:
   acceptance_criteria:
   - Encode one newline-terminated JSON line even when the value contains a newline.
   - Decoding the line must reproduce the complete record including nested extension fields.
+  - Reject non-finite numbers in extension data before emitting a JSON line.
   - Reject a non-object input with a RecordError identifying the record field.
   test_commands:
   - python -m unittest discover -s tests/part3
