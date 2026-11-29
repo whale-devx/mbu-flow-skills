@@ -32,7 +32,7 @@ Each unit requires `id`, `title`, `objective`, `status`, `depends_on`, `owned_pa
 Every ticket has a stable `key` and human-readable `title`; titles are not identity.
 See the executable example under `examples/independent-units/`.
 
-Paths are repository-relative literals, not globs. Path overlap uses conservative
+Paths are repository-relative literals, not globs. Allowed paths match case-sensitively at component boundaries. Path overlap uses conservative
 case-insensitive prefix comparison. Symlinks and path traversal are rejected. The shared
 contract, `.git/`, `.mbu-flow/` and `AGENTS.md` cannot be owned by a work unit.
 This is input validation, not a filesystem sandbox against a concurrently hostile process.

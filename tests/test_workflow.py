@@ -122,6 +122,11 @@ class WorkflowTests(unittest.TestCase):
         with self.assertRaisesRegex(core.FlowError, "Ownership conflict"):
             self.validate()
 
+    def test_allowed_path_requires_exact_git_spelling(self):
+        self.plan["units"][0]["owned_paths"] = ["SRC/part1/"]
+        with self.assertRaisesRegex(core.FlowError, "outside policy scope"):
+            self.validate()
+
     def test_reject_case_insensitive_overlap(self):
         self.plan["units"][1]["owned_paths"] = ["src/PART1/"]
         with self.assertRaisesRegex(core.FlowError, "Ownership conflict"):
