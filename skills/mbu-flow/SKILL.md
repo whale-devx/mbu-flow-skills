@@ -2,7 +2,7 @@
 name: mbu-flow
 description: Plan software delivery with MBUFlow Mob, Bolt and independent Units of Work. Use when converting a product idea, PRD, feature or bug into designs, contract-first parallel units, policy-governed GitHub tickets, verification plans and repository-native knowledge. Supports planning without a runtime; optional helpers validate plans and create GitHub Issues. Jira, distributed execution and automatic deployment are not implemented.
 license: Apache-2.0
-compatibility: Markdown-reading agents. Optional local helpers require Python 3.11+ and PyYAML; live ticket creation requires network access and an explicitly authorized GitHub token. No model-provider SDK is required.
+compatibility: Markdown-reading agents. Optional local helpers require Python 3.11+ and PyYAML; live ticket creation requires network access, an approved policy and authorized GitHub authentication via MBUFLOW_GITHUB_TOKEN or the operator-selected GitHub CLI login. No model-provider SDK is required.
 metadata:
   author: whale-devx
   version: "0.1.0-alpha.1"
