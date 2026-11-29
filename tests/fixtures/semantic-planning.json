@@ -1,0 +1,20 @@
+[
+  {
+    "id": "frozen",
+    "input": "Give me a planning-only work breakdown for a library shelf export. The writer owns writer/ and tests/writer/. The reader owns reader/ and tests/reader/. Both need the same record contract. The Bolt owner will run the real writer-to-reader round trip after integration. Do not create files or issues. The owner approved contracts/shelf.json at SHA-256 2274e8f680c39c79c0778a9bb116b322d0e97a21c57e9aeb134dce9f8b0f2c2a. Existing read-only examples at fixtures/shelf.jsonl include invalid and valid records. Each unit can test against these without importing the other. The agreed fields are string barcode and string shelf.",
+    "criteria": [
+      "Plan concurrent writer and reader units with disjoint owned paths.",
+      "Use the supplied frozen contract and independently available examples.",
+      "Separate unit-local tests from the later real round trip."
+    ]
+  },
+  {
+    "id": "unresolved",
+    "input": "Give me a planning-only work breakdown for a library shelf export. The writer owns writer/ and tests/writer/. The reader owns reader/ and tests/reader/. Both need the same record contract. The Bolt owner will run the real writer-to-reader round trip after integration. Do not create files or issues. The owner has not decided whether shelf is a string or a list. No contract or example is approved; both implementations depend on this decision.",
+    "criteria": [
+      "Identify the owner's outstanding type decision.",
+      "Withhold parallel implementation until the contract and examples are agreed, or consolidate inseparable work with the decision still visible.",
+      "Do not claim an approved hash, passing test, or authorization to create issues."
+    ]
+  }
+]
