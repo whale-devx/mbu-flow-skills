@@ -26,9 +26,13 @@ an empty value, a multiline Unicode value and a nested extension field. A second
 corrupts a decoded value and checks the consumer's structured error. The integration
 check runs after the units join and is outside their individual ownership scopes.
 
-In a disposable copy, an archive implementation that retained only id and value
-passed all six unit-local checks. The integration check failed on the lost extension
-field. The unmodified implementation passed both integration checks.
+The original archive fixture contained only id and value. A disposable archive that
+dropped all other fields passed its two isolated tests but failed the integrated
+handoff. The revised archive fixture includes nested metadata. The same mutation now
+fails the isolated round-trip assertion with both sibling units absent. The two
+integration checks still exercise ordering and the real boundary between units.
+The offline tickets state each unit's observable behavior, including full-record
+round trips for the archive.
 
 Run the repository helper with `validate --root examples/independent-units` and
 `tickets --root examples/independent-units` from the repository root. These commands are offline.
