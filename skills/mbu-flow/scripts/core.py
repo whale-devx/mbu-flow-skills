@@ -101,8 +101,10 @@ def safe_path(root: Path, value: str, *, file: bool = False) -> Path:
     return current
 
 
-def contains(parent: str, child: str) -> bool:
-    parent, child = relative(parent).casefold(), relative(child).casefold()
+def contains(parent: str, child: str, *, case_sensitive: bool = False) -> bool:
+    parent, child = relative(parent), relative(child)
+    if not case_sensitive:
+        parent, child = parent.casefold(), child.casefold()
     return child == parent or child.startswith(parent + "/")
 
 
@@ -181,7 +183,7 @@ def validate_plan(plan: dict, policy: dict, root: Path) -> dict:
             strings(unit[key], f"{uid}.{key}")
         for path in strings(unit["owned_paths"], f"{uid}.owned_paths"):
             safe_path(root, path)
-            if not any(contains(p, path) for p in policy["scope"]["allowed_paths"]):
+            if not any(contains(p, path, case_sensitive=True) for p in policy["scope"]["allowed_paths"]):
                 raise FlowError(f"{uid}: path outside policy scope: {path}")
             protected = [".git/", ".mbu-flow/", "AGENTS.md", contract["path"], *policy["scope"]["protected_paths"]]
             if any(overlaps(path, p) for p in protected):
