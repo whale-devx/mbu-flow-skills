@@ -9,4 +9,5 @@
 - Add create-only GitHub issue preview/reconciliation with stable multi-ticket identities,
   local journal, cumulative local quota and uncertain-outcome protection.
 - Add local lexical Markdown retrieval, offline regression tests and CI definition.
+- Resolve equivalent project paths consistently when searching notes on Windows.
 - Preserve full product roadmap; no distributed runtime, Jira/Projects sync or production claim.

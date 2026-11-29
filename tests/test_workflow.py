@@ -342,6 +342,7 @@ class WorkflowTests(unittest.TestCase):
         result = mbu.search_notes(self.root, "frozen record", 1)
         self.assertEqual(len(result), 1)
         self.assertIn("frozen record", result[0]["excerpt"])
+        self.assertEqual(mbu.search_notes(self.root / "docs" / "..", "frozen record", 1), result)
 
 
 class TransportTests(unittest.TestCase):

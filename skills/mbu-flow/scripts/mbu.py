@@ -56,6 +56,7 @@ def scaffold(root: Path, profile: str, repository: str | None) -> dict:
 
 
 def search_notes(root: Path, query: str, limit: int) -> list[dict]:
+    root = root.resolve()
     words = query.casefold().split()
     results = []
     if not words:
