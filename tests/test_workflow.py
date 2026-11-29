@@ -345,6 +345,11 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(mbu.search_notes(self.root / "docs" / "..", "frozen record", 1), result)
 
 
+class PackageTests(unittest.TestCase):
+    def test_portable_skill_includes_repository_license(self):
+        self.assertEqual((SKILL / "LICENSE").read_bytes(), (ROOT / "LICENSE").read_bytes())
+
+
 class TransportTests(unittest.TestCase):
     def test_pagination_includes_closed_and_skips_prs(self):
         client = ticketing.GitHubClient()
