@@ -15,6 +15,7 @@ This is an implementation choice for the MVP, not a requirement for future runti
 `core.py`: strict YAML, scope/ownership checks, contract digest, unit readiness and ticket payloads.
 `ticketing.py`: fixed-origin GitHub API, full bounded issue scan, create-only reconciliation,
 single-local-writer lock, SQLite operation journal and minimal audit records.
+`changes.py`: compare local ancestor and tip commits against the selected unit in a validated plan.
 `mbu.py`: init, validate, offline tickets, read-only check, authorized apply and local search.
 The CLI never executes verification command strings found in a plan.
 

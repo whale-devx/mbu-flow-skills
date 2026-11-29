@@ -2,6 +2,7 @@
 
 ## 0.1.0-alpha.1 — Unreleased
 
+- Check the committed Git paths of a unit against its reviewed ownership declarations.
 - Include the repository license in the installable skill directory.
 - Introduce MBUFlow / mbu-flow branding and portable skill distribution.
 - Add adaptive draft documentation templates and non-overwriting project initialization.

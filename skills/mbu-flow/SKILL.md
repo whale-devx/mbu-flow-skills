@@ -52,6 +52,7 @@ Run `python <skill>/scripts/mbu.py --help` for the actual supported commands.
 
 - `init --root <project> --profile backend --repository owner/repo`: draft scaffolding; never overwrite.
 - `validate --root <project>`: reject invalid policy, dependency declarations, overlapping ownership or changed contracts.
+- `check-changes --root <project> --unit U001 --base <commit> --head HEAD`: compare committed paths against the unit in the reviewed local plan.
 - `tickets --root <project>`: offline preview, no network or credentials.
 - `tickets --root <project> --check`: read-only GitHub reconciliation.
 - `tickets --root <project> --apply`: create-only GitHub writes, gated by approved policy and token.

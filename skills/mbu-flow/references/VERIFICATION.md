@@ -18,3 +18,16 @@ A stopped unit must not erase already verified work from other units.
 Provider support has separate dimensions: skill discovery, context loading, file access,
 tool permissions, subagents, worktree isolation and execution recovery. Record what was tested
 per harness. Plain Markdown portability is not proof of full autonomous provider compatibility.
+
+## Check committed changes
+
+Run `check-changes` from a checkout containing the reviewed plan and policy.
+The helper validates them, resolves the two local commits, requires the base
+to be an ancestor of the head, and compares their endpoint trees. A moved
+file counts as a deletion and an addition. Names match literally and
+case-sensitively at path-component boundaries. An empty diff is in scope.
+
+Only committed paths appear. Staged, unstaged, untracked and intermediate
+changes later reverted are outside this check. An in-scope result says nothing
+about file contents, ownership approval, semantic independence or test success.
+Use a trusted plan when reviewing contributions. The command uses local Git objects and leaves the current branch and files untouched.
