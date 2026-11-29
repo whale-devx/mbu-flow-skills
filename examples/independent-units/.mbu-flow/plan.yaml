@@ -5,13 +5,12 @@ repository: example/project
 bolt_id: B001
 contract:
   id: record-v1
-  path: contracts/public.md
-  sha256: 242f040305da9976763576cabbaf357b14add9c1dcea551aa3d85d6353cc6d5b
+  path: contracts/record.py
+  sha256: bdfaa88753117220789d65b1347fecf769b279a977297e88ea8a3a2bb1c8bb0a
 units:
 - id: U001
-  title: Independent part1
-  objective: Build and verify part1 against the frozen record, not another unfinished
-    unit.
+  title: Provide records
+  objective: Construct a record from the supplied identifier and value.
   status: ready
   depends_on: []
   owned_paths:
@@ -30,9 +29,8 @@ units:
   - key: implementation
     title: Implement part1
 - id: U002
-  title: Independent part2
-  objective: Build and verify part2 against the frozen record, not another unfinished
-    unit.
+  title: Consume records
+  objective: Read the value from a validated record.
   status: ready
   depends_on: []
   owned_paths:
@@ -53,9 +51,8 @@ units:
   - key: verification
     title: Verify part2 contract cases
 - id: U003
-  title: Independent part3
-  objective: Build and verify part3 against the frozen record, not another unfinished
-    unit.
+  title: Archive records
+  objective: Encode each validated record as one JSON line.
   status: ready
   depends_on: []
   owned_paths:
