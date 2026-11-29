@@ -203,6 +203,12 @@ def validate_plan(plan: dict, policy: dict, root: Path) -> dict:
             if len(text(ticket["title"], "ticket.title")) > 200:
                 raise FlowError("Ticket titles must not exceed 200 characters")
             ticket_count += 1
+    # Collect all owners first so input conflicts are independent of plan order.
+    for unit in units:
+        for field in ("spec", "test_double"):
+            for owner, path in owned:
+                if owner != unit["id"] and contains(path, unit[field]):
+                    raise FlowError(f"{unit['id']}: {field} is owned by {owner}: {unit[field]}")
     if ticket_count > policy["limits"]["max_tickets_per_intent"]:
         raise FlowError("Intent ticket quota exceeded")
     width = policy["limits"]["max_parallel_units"]

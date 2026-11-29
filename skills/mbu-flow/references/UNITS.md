@@ -21,3 +21,6 @@ Actually run each unit's independent build/tests and then integrated contract/e2
 If a dependency cannot be removed honestly, replan or merge the units. Do not silently turn
 it into a later-Bolt prerequisite and still advertise a dependency-free plan. Record any
 requested sequential exception for owner review outside this alpha's executable schema.
+
+A unit may read a shared spec or fixture outside all unit-owned paths. Its declared
+spec and test double must remain available independently of another unit's writes.

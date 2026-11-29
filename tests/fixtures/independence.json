@@ -1,0 +1,68 @@
+[
+  {
+    "id": "independent-baseline",
+    "unit": "U001",
+    "changes": {},
+    "error": null
+  },
+  {
+    "id": "earlier-unit-reads-later-fixture",
+    "unit": "U001",
+    "changes": {
+      "test_double": "tests/part2/fixture.json"
+    },
+    "error": "test_double is owned by U002"
+  },
+  {
+    "id": "later-unit-reads-earlier-fixture",
+    "unit": "U002",
+    "changes": {
+      "test_double": "tests/part1/fixture.json"
+    },
+    "error": "test_double is owned by U001"
+  },
+  {
+    "id": "earlier-unit-owns-later-spec",
+    "unit": "U001",
+    "changes": {
+      "owned_paths": [
+        "src/part1/",
+        "tests/part1/",
+        "docs/units/U002.md"
+      ]
+    },
+    "error": "spec is owned by U001"
+  },
+  {
+    "id": "own-spec-is-allowed",
+    "unit": "U002",
+    "changes": {
+      "owned_paths": [
+        "src/part2/",
+        "tests/part2/",
+        "docs/units/U002.md"
+      ]
+    },
+    "error": null
+  },
+  {
+    "id": "declared-dependency",
+    "unit": "U003",
+    "changes": {
+      "depends_on": [
+        "U001"
+      ]
+    },
+    "error": "dependency-free"
+  },
+  {
+    "id": "overlapping-writes",
+    "unit": "U003",
+    "changes": {
+      "owned_paths": [
+        "src/part1/nested"
+      ]
+    },
+    "error": "Ownership conflict"
+  }
+]
