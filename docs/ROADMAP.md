@@ -19,8 +19,7 @@ live GitHub create/repeat/timeout scenario in a disposable repository with expli
 The [independence cases](../tests/fixtures/independence.json) exercise declared dependencies,
 write overlap and spec/fixture ownership through the CLI and compare project files before and after.
 The [record example](../examples/independent-units/README.md) exercises a frozen executable
-contract with a provider, consumer and archive in isolation. Extend the corpus with
-semantic decomposition and integration assessments before expanding automation.
+contract with a provider, consumer and archive in isolation. Two integration checks exercise their real JSON Lines handoff and a corrupted record. A field-dropping archive passed the unit-local suites but failed the integrated handoff. Broader semantic decomposition assessments remain open.
 
 ## Future independent boundaries
 

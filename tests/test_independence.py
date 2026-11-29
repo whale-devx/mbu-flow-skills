@@ -33,6 +33,15 @@ class IndependenceTests(unittest.TestCase):
                 self.assertEqual(run.returncode, 0, run.stderr)
                 self.assertRegex(run.stderr, r"Ran [1-9][0-9]* tests?")
 
+    def test_integrated_record_handoff(self):
+        example = ROOT / "examples/independent-units"
+        run = subprocess.run(
+            [sys.executable, "-B", "-m", "unittest", "discover", "-s", "tests/integration"],
+            cwd=example, capture_output=True, text=True,
+        )
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertRegex(run.stderr, r"Ran [1-9][0-9]* tests?")
+
     def test_plan_cases(self):
         for case in json.loads(CASES.read_bytes()):
             with self.subTest(case=case["id"]), tempfile.TemporaryDirectory() as directory:
