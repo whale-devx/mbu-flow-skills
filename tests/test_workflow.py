@@ -5,7 +5,9 @@ import contextlib
 import copy
 import io
 import json
+import os
 import sqlite3
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -335,6 +337,21 @@ class WorkflowTests(unittest.TestCase):
             run.return_value.returncode = 1
             with self.assertRaisesRegex(core.FlowError, "^GitHub CLI has no usable login for github.com$"):
                 mbu.github_token("gh")
+
+    def test_redirected_legacy_console_json_round_trips_unicode(self):
+        word = "\u0e44\u0e17\u0e22\U0001f642"
+        doc = self.root / "docs" / (word + ".md")
+        doc.write_text(word, encoding="utf-8")
+        env = dict(os.environ, PYTHONIOENCODING="cp1252")
+        cli = [sys.executable, str(SKILL / "scripts/mbu.py")]
+        found = subprocess.run([*cli, "search", "--root", str(self.root), "--query", word],
+                               env=env, capture_output=True)
+        self.assertEqual(found.returncode, 0, found.stderr)
+        self.assertEqual(json.loads(found.stdout.decode("cp1252"))[0]["excerpt"], word)
+        missing = subprocess.run([*cli, "validate", "--root", str(self.root), "--plan", word],
+                                 env=env, capture_output=True)
+        self.assertEqual(missing.returncode, 2)
+        self.assertIn(word, json.loads(missing.stderr.decode("cp1252"))["error"])
 
     def test_scaffold_preserves_existing_documents(self):
         doc = self.root / "docs/product/PRD.md"
