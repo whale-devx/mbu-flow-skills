@@ -67,6 +67,20 @@ python skills/mbu-flow/scripts/mbu.py init --root /path/to/project --profile bac
 Use the installed skill's absolute path when calling it from another project. Profiles are
 `minimal`, `backend`, `frontend` and `full`; generated documents remain **draft**.
 
+## Check the files changed by a unit
+
+Use the reviewed local plan and policy at the Git root. Supply the base commit
+used for the unit and its committed tip:
+
+```bash
+python skills/mbu-flow/scripts/mbu.py check-changes --root . --unit U001 --base <base-sha> --head HEAD
+```
+
+The report lists changed paths and identifies any outside the unit. Exit codes
+are 0 for an in-scope diff, 1 for outside paths, and 2 for an invalid plan,
+unknown unit or unusable Git range. See the [verification guide](skills/mbu-flow/references/VERIFICATION.md)
+for the scope of this check.
+
 ## Autonomous ticket creation
 
 Have an operator review the plan, enable `.mbu-flow/policy.yaml` and allowlist the exact
@@ -85,7 +99,7 @@ A locally editable policy is not an adversarial security boundary.
 | --- | --- |
 | Mob / Bolt / Unit workflow | Portable instructions and reference guides |
 | PRD, UX/UI, architecture, contracts, operations | Adaptive draft templates |
-| Independent-unit planning | Host-agent workflow + static validator |
+| Independent-unit planning | Host-agent workflow, static plan validation and committed-diff ownership checks |
 | GitHub Issues | Create-only adapter, preview, reconciliation and local journal |
 | Knowledge | Markdown/Obsidian-compatible conventions + local lexical search |
 | Parallel execution | Planning batches only; no dispatcher |

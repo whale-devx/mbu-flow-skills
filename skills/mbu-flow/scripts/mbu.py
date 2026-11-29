@@ -14,6 +14,7 @@ try:
 except ImportError:
     sys.exit("Install helper dependencies: python -m pip install -r <skill>/scripts/requirements.txt")
 
+from changes import check_changes
 from core import FlowError, load_yaml, repo_name, safe_path, ticket_payloads, validate_plan
 from ticketing import GitHubClient, apply_tickets, reconcile
 
@@ -89,11 +90,15 @@ def main(argv: list[str] | None = None) -> int:
     search.add_argument("--root", type=Path, default=Path.cwd())
     search.add_argument("--query", required=True)
     search.add_argument("--limit", type=int, choices=range(1, 21), default=5)
-    for command in ("validate", "tickets"):
+    for command in ("validate", "tickets", "check-changes"):
         sub = commands.add_parser(command)
         sub.add_argument("--root", type=Path, default=Path.cwd())
         sub.add_argument("--plan", default=".mbu-flow/plan.yaml")
         sub.add_argument("--policy", default=".mbu-flow/policy.yaml")
+        if command == "check-changes":
+            sub.add_argument("--unit", required=True, help="Unit ID from the validated plan")
+            sub.add_argument("--base", required=True, help="Local ancestor commit or ref")
+            sub.add_argument("--head", default="HEAD", help="Local tip to compare (default: HEAD)")
         if command == "tickets":
             mode = sub.add_mutually_exclusive_group()
             mode.add_argument("--check", action="store_true", help="Read GitHub and reconcile; no remote writes")
@@ -111,6 +116,10 @@ def main(argv: list[str] | None = None) -> int:
             report = validate_plan(plan, policy, root)
             if args.command == "validate":
                 output = report
+            elif args.command == "check-changes":
+                output = check_changes(root, plan, args.unit, args.base, args.head)
+                print(json.dumps(output, indent=2))
+                return 0 if output["within_scope"] else 1
             elif not args.apply and not args.check:
                 output = {"mode": "offline-preview", "network_used": False, "tickets": ticket_payloads(plan)}
             else:
