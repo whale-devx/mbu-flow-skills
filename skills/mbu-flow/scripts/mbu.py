@@ -58,7 +58,25 @@ def scaffold(root: Path, profile: str, repository: str | None) -> dict:
     return result
 
 
-def search_notes(root: Path, query: str, limit: int) -> list[dict]:
+def source_passage(body: str, terms: set[str], context_lines: int) -> dict | None:
+    # read_text normalizes CRLF and CR. Other Unicode separators are part of the source line.
+    lines = body.removesuffix("\n").split("\n")
+    best = 0
+    anchor = 0
+    for index, line in enumerate(lines):
+        folded = line.casefold()
+        count = sum(term in folded for term in terms)
+        if count > best:
+            anchor, best = index, count
+    if not best:
+        return None
+    start = max(0, anchor - context_lines)
+    end = min(len(lines), anchor + context_lines + 1)
+    return {"start_line": start + 1, "end_line": end, "match_line": anchor + 1,
+            "text": "\n".join(lines[start:end])}
+
+
+def search_notes(root: Path, query: str, limit: int, context_lines: int | None = None) -> list[dict]:
     root = root.resolve()
     words = query.casefold().split()
     results = []
@@ -77,7 +95,10 @@ def search_notes(root: Path, query: str, limit: int) -> list[dict]:
         score = sum((body.casefold().count(word) + 3 * rel.casefold().count(word)) for word in words)
         if score:
             lines = [line for line in body.splitlines() if any(w in line.casefold() for w in words)]
-            results.append({"path": rel, "score": score, "excerpt": "\n".join(lines)[:600]})
+            entry = {"path": rel, "score": score, "excerpt": "\n".join(lines)[:600]}
+            if context_lines is not None:
+                entry["passage"] = source_passage(body, set(words), context_lines)
+            results.append(entry)
     return sorted(results, key=lambda item: (-item["score"], item["path"]))[:limit]
 
 
@@ -119,6 +140,8 @@ def main(argv: list[str] | None = None) -> int:
     search.add_argument("--root", type=Path, default=Path.cwd())
     search.add_argument("--query", required=True)
     search.add_argument("--limit", type=int, choices=range(1, 21), default=5)
+    search.add_argument("--context-lines", type=int, choices=range(0, 6),
+                        help="Include a source passage with up to this many lines on each side of the match")
     for command in ("validate", "tickets", "check-changes"):
         sub = commands.add_parser(command)
         sub.add_argument("--root", type=Path, default=Path.cwd())
@@ -142,7 +165,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "init":
             output = scaffold(root, args.profile, args.repository)
         elif args.command == "search":
-            output = search_notes(root, args.query, args.limit)
+            output = search_notes(root, args.query, args.limit, args.context_lines)
         else:
             plan = load_yaml(safe_path(root, args.plan, file=True))
             policy = load_yaml(safe_path(root, args.policy, file=True))
