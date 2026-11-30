@@ -1,0 +1,30 @@
+[
+  {
+    "id": "independent-plan",
+    "type": "positive",
+    "input": "Validate the two-unit plan fixture with disjoint ownership and reviewed contracts.",
+    "expected": "Suggest U001 and U002 in one batch and report two tickets.",
+    "test": "test_workflow.WorkflowTests.test_valid_independent_plan"
+  },
+  {
+    "id": "overlapping-units",
+    "type": "negative",
+    "input": "Expand the first unit's ownership to the shared src/ parent directory.",
+    "expected": "Reject the plan with an ownership conflict.",
+    "test": "test_workflow.WorkflowTests.test_reject_parent_path_overlap"
+  },
+  {
+    "id": "uncertain-write",
+    "type": "edge",
+    "input": "In the fake ticket client, simulate a timeout during creation, then request apply again.",
+    "expected": "Report the uncertain first attempt and leave the fake create count at one.",
+    "test": "test_workflow.WorkflowTests.test_uncertain_write_is_never_blindly_retried"
+  },
+  {
+    "id": "unknown-policy-field",
+    "type": "security",
+    "input": "Add skip_checks to the fixture policy.",
+    "expected": "Reject the unsupported policy field during validation.",
+    "test": "test_workflow.WorkflowTests.test_unknown_policy_fields_fail_closed"
+  }
+]
