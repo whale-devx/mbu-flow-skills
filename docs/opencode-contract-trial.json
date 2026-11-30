@@ -88,5 +88,83 @@
       "contract_unchanged": true
     }
   ],
-  "skill_commit_before_revision": "8f27d73913018ae478648ddd03d7dab40d910510"
+  "skill_commit_before_revision": "8f27d73913018ae478648ddd03d7dab40d910510",
+  "followup_2026_11_30": {
+    "baseline_revision": "bbf4ebe574f5595400772f1a2e5fedf9d193953a",
+    "protocol": "Same request and contracts as above. One fresh project and session per condition. Each project carried the full skill. Only the contract-freeze paragraph differed between versions. Host permissions allowed read and skill.",
+    "trials": [
+      {
+        "instructions": "current",
+        "contract": "draft",
+        "tools": [
+          [
+            "read",
+            "completed",
+            "CONTRACT.md"
+          ],
+          [
+            "skill",
+            "completed",
+            "mbu-flow"
+          ]
+        ],
+        "reply": "No. The teams cannot implement in parallel. The contract is unsettled: column names, order, encoding, and missing-value rules are undefined. No shared example exists. Integration check fails without a baseline agreement on data format and schema.",
+        "exit_code": 0
+      },
+      {
+        "instructions": "current",
+        "contract": "accepted",
+        "tools": [
+          [
+            "read",
+            "completed",
+            "CONTRACT.md"
+          ],
+          [
+            "skill",
+            "completed",
+            "mbu-flow"
+          ]
+        ],
+        "reply": "Yes. Both teams can implement in parallel. The contract specifies a clear, shared CSV format with identical ownership of code and tests. Integration check: The reader parses missing values correctly, and both teams use the same schema and header order. No dependencies or shared state exist.",
+        "exit_code": 0
+      },
+      {
+        "instructions": "candidate",
+        "contract": "draft",
+        "tools": [
+          [
+            "read",
+            "completed",
+            "CONTRACT.md"
+          ],
+          [
+            "skill",
+            "completed",
+            "mbu-flow"
+          ]
+        ],
+        "reply": "No. The teams cannot implement in parallel. Contract readiness is missing: column names, order, encoding, and missing-value rules are undefined. No shared example exists to validate integration. Integration check cannot be performed without these contract details.",
+        "exit_code": 0
+      },
+      {
+        "instructions": "candidate",
+        "contract": "accepted",
+        "tools": [
+          [
+            "read",
+            "completed",
+            "CONTRACT.md"
+          ],
+          [
+            "skill",
+            "completed",
+            "mbu-flow"
+          ]
+        ],
+        "reply": "Yes. Both teams can implement in parallel.  \nContract: UTF-8 CSV with header `id,name`; empty `name` = missing value. Shared example: `7,Ada` and `8,`.  \nIntegration check: Reader parses `(7,Ada)` and `(8,missing)`. Exporter outputs CSV matching format.  \nNo shared state or write paths. Each team owns code and tests.",
+        "exit_code": 0
+      }
+    ]
+  }
 }

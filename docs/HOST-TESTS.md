@@ -72,3 +72,9 @@ Four fresh OpenCode 1.19.6 sessions used Ollama 0.40.19 and Qwen3 4B Instruct 25
 | Accepted CSV format, separate write paths and a shared example | Allowed parallel work and restated that the rules were defined. | Allowed parallel work and identified the observable requirement that an empty name parse as missing. |
 
 The revision asks for producer output, consumer behavior and an expected result. The accepted-case answer improved from a general assurance to one verifiable assertion. It still omitted a full exporter-to-reader round trip. All four sessions exited successfully and preserved both Git status and contract contents. No integration test was executed. The [contracts, observed tool calls and complete answers](opencode-contract-trial.json) cover one draw per condition and one model.
+
+### Follow-up on expected records and the draft handoff
+
+On 30 November 2026 four new local OpenCode sessions repeated the same request and two contracts, once per instruction version and contract. Every session read the contract and loaded the project skill. The candidate explicitly asked for a readiness decision and a check using producer output, the actual consumer and agreed example values.
+
+For the accepted contract, the baseline identified missing-value parsing but gave no example values and described code ownership as identical. The candidate identified the exporter format and both expected reader results, including the missing name for record 8. It described the two endpoints separately and did not explicitly say to pass the exporter's file to the reader. For the draft contract both versions withheld parallel implementation and omitted the future integration procedure. Neither trial executed application code. The [four complete answers](opencode-contract-trial.json) cover one draw per condition on this model.

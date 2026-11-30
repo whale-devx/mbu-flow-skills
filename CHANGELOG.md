@@ -2,6 +2,7 @@
 
 ## 0.1.0-alpha.1 — Unreleased
 
+- Ask for both the readiness decision and an integration check with the expected example values.
 - Retrieve a numbered source passage from Markdown search results with `search --context-lines`.
 
 - Reject non-finite numbers in the example archive before emitting JSON Lines and cover Unicode line separators in its isolated round-trip test.
