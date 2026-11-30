@@ -18,6 +18,7 @@ except ImportError:
 
 from changes import check_changes
 from core import FlowError, load_yaml, repo_name, safe_path, ticket_payloads, validate_plan
+from project_items import project_tickets
 from ticketing import GitHubClient, apply_tickets, reconcile
 
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
@@ -142,7 +143,7 @@ def main(argv: list[str] | None = None) -> int:
     search.add_argument("--limit", type=int, choices=range(1, 21), default=5)
     search.add_argument("--context-lines", type=int, choices=range(0, 6),
                         help="Include a source passage with up to this many lines on each side of the match")
-    for command in ("validate", "tickets", "check-changes"):
+    for command in ("validate", "tickets", "check-changes", "project-items"):
         sub = commands.add_parser(command)
         sub.add_argument("--root", type=Path, default=Path.cwd())
         sub.add_argument("--plan", default=".mbu-flow/plan.yaml")
@@ -153,6 +154,8 @@ def main(argv: list[str] | None = None) -> int:
             source.add_argument("--base", help="Local ancestor commit or ref")
             source.add_argument("--staged", action="store_true", help="Compare the index with HEAD before committing")
             sub.add_argument("--head", help="Local tip to compare with --base (default: HEAD)")
+        if command == "project-items":
+            sub.add_argument("--snapshot", required=True, help="Project-relative gh project item-list JSON export")
         if command == "tickets":
             sub.add_argument("--auth", choices=("env", "gh"), default="env",
                              help="Credential source for live GitHub operations (default: env)")
@@ -172,6 +175,8 @@ def main(argv: list[str] | None = None) -> int:
             report = validate_plan(plan, policy, root)
             if args.command == "validate":
                 output = report
+            elif args.command == "project-items":
+                output = project_tickets(plan, safe_path(root, args.snapshot, file=True))
             elif args.command == "check-changes":
                 if args.staged and args.head is not None:
                     raise FlowError("--head cannot be used with --staged")

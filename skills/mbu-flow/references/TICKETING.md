@@ -45,3 +45,14 @@ Mutating requests are paced. Issue scans cap at 100 pages and fail closed if inc
 After a process crash, verify the writer is stopped before removing a stale lock. Preserve
 the SQLite file. Inspect remote issues and audit events; resolve ambiguous/pending records
 with an operator, not by deleting state and retrying. A fresh clone loses local protection.
+
+## Locate tickets on a project board
+
+Export visible items from the intended board with GitHub CLI. Choose a limit sufficient for the board and keep the JSON in a local, ignored file under the project root. Project exports can include bodies from other repositories.
+
+```sh
+gh project item-list 12 --owner example --limit 500 --format json > .mbu-flow/local/project-items.json
+python <skill>/scripts/mbu.py project-items --root . --snapshot .mbu-flow/local/project-items.json
+```
+
+Create the local directory first if needed. The offline command validates the plan and policy, checks the item count and matches issue-body markers within the plan repository. Each match contains the issue number and project item ID. A null match means the supplied export had no visible matching marker. Verify the chosen board, export date and account visibility before using the report. It neither checks issue content drift nor grants permission to create tickets or change board fields. [GitHub CLI item-list](https://cli.github.com/manual/gh_project_item-list) and [v2.92.0 export fixtures](https://github.com/cli/cli/blob/v2.92.0/pkg/cmd/project/item-list/item_list_test.go).

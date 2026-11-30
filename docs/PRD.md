@@ -20,7 +20,7 @@ Preserve Mob collaboration, Unit boundaries and Bolt delivery cycles throughout.
 | REQ-004 | Parallel-first | Suggested bounded batches; actual agent dispatch is V2 |
 | REQ-005 | PRD, UX/UI, technical/design documents | Adaptive templates and non-overwriting scaffolding |
 | REQ-006 | Autonomous multi-ticket orchestration | GitHub create-only, one-to-many unit/ticket identity, exact-marker reconciliation; semantic dedup/update are future work |
-| REQ-007 | GitHub Projects and Jira | Interfaces/guidance in design only; no live adapter yet |
+| REQ-007 | GitHub Projects and Jira | Offline Projects V2 ticket membership from a gh snapshot; live synchronization and Jira remain planned |
 | REQ-008 | Persistent knowledge, optional Obsidian | Markdown conventions, ADR/learnings templates, lexical retrieval; enhanced dashboards/impact analysis later |
 | REQ-009 | Recovery and audit | Local ticket journal/unknown-outcome protection; not a durable multi-agent runtime |
 | REQ-010 | Traceability and quality gates | IDs, contract digest, unit spec, criteria and test commands in ticket bodies; actual PR/CI sync later |
