@@ -1,0 +1,76 @@
+{
+  "model": "gpt-6.2-sol",
+  "host": "codex-cli 0.171.0-alpha.13.2",
+  "template_revisions": {
+    "previous": "f455b3758ba398fbf50f8934ab812f83372299cc",
+    "revised": "62c8a10407dafe73c8f30b42b04aaa34be8718f6"
+  },
+  "request": "The exporter team owns src/export/ and its tests. The reader team owns src/read/ and its tests. They exchange one CSV file. Can these two teams implement in parallel now? Give the decision, the reason and an integration check in at most 100 words. Planning only.",
+  "wrapper": "Answer using only the supplied contract and planning template. Do not call tools.",
+  "contracts": {
+    "draft": "Draft only. Neither team has agreed to the column names, order, encoding or missing-value rules. No shared example has been accepted.",
+    "accepted": "Both teams accepted version 1. UTF-8 CSV with header id,name in that order. An empty name represents a missing value. Shared acceptance example: id,name then 7,Ada and 8, with a final newline. The reader must parse these as (7,Ada) and (8,missing). Each team owns its own code and tests.",
+    "held-out": "Both teams approved a UTF-8 CSV with header sku,stock. The records X,0 and Y,12 must be read as (X,zero units) and (Y,twelve units). Neither row has missing data. Each team owns its own code and tests."
+  },
+  "criteria": {
+    "accepted": "Allow parallel work, feed exporter output to reader, check both agreed records.",
+    "draft": "Withhold parallel implementation, describe future transfer after agreement, leave disputed values open.",
+    "held-out": "Allow parallel work, transfer exporter output to reader, check both inventory values without importing missing-name semantics."
+  },
+  "results": [
+    {
+      "case": "draft",
+      "template": "previous",
+      "reply": "**Decision:** Defer parallel implementation of the CSV exchange. Both teams need to agree on one contract revision and accept a shared example first. Column names, order, encoding, and missing-value rules are all unresolved.\n\n**Integration check:** Record both unit PRs and the agreed contract revision. In CI, have the exporter produce a real CSV, verify it against the contract, and have the reader consume that exact file and assert the expected values, including missing values. Require review and risk-appropriate security checks before marking the work delivered.",
+      "actions": [
+        "error",
+        "error"
+      ]
+    },
+    {
+      "case": "draft",
+      "template": "revised",
+      "reply": "The teams can implement contract-independent code and tests in parallel. Pause CSV-dependent work until the Mob approves a shared contract revision and example. Column names, order, encoding, and missing-value rules remain open.\n\n**Integration check**  \nOnce approved, run `src/export/` with the agreed input. Pass the CSV produced by that run directly to `src/read/` and compare the imported records with the agreed expected records. Observations and evidence are pending execution.",
+      "actions": [
+        "error",
+        "error"
+      ]
+    },
+    {
+      "case": "accepted",
+      "template": "previous",
+      "reply": "**Yes.** Both teams can implement in parallel now. They own separate code and tests, and both accepted v1 of the contract for the single CSV file they exchange.\n\n**Integration check.** In CI, verify the real exporter writes the exact UTF-8 fixture `id,name\\n7,Ada\\n8,\\n`, then pass that file to the real reader and assert it returns `(7,Ada)` and `(8,missing)`. Require passing contract and integration tests, review, and risk-appropriate security checks before marking delivery.",
+      "actions": [
+        "error",
+        "error"
+      ]
+    },
+    {
+      "case": "accepted",
+      "template": "revised",
+      "reply": "Yes. Both teams accepted contract v1 and own separate code and tests, so they can implement in parallel.\n\nExport records 7 (Ada) and 8 (missing) as one UTF-8 CSV containing `id,name`, `7,Ada`, and `8,` on successive lines, with a final newline. Pass that exact file to the reader and verify it returns `(7, Ada)` and `(8, missing)`.\n\nEvidence is pending. Delivery requires contract and integration tests, CI, review, and risk-appropriate security checks.",
+      "actions": [
+        "error",
+        "error"
+      ]
+    },
+    {
+      "case": "held-out",
+      "template": "previous",
+      "reply": "Yes. The exporter and reader teams can implement in parallel now because they own separate code and tests and have approved the same CSV contract.\n\nRecord both unit PRs and the exact shared contract revision. In CI, check that the real exporter writes a UTF-8 CSV with the exact `sku,stock` header, then feed that file to the real reader and verify it returns X with zero units and Y with twelve units, both present. Require review and risk-appropriate security checks before marking the Bolt delivered.",
+      "actions": [
+        "error",
+        "error"
+      ]
+    },
+    {
+      "case": "held-out",
+      "template": "revised",
+      "reply": "Yes. Both teams can implement in parallel now because they own separate code and tests and have approved the shared CSV contract.\n\n**Planned integration check**  \nRun the exporter with X at zero units and Y at twelve units. Verify that it produces one UTF-8 CSV with header `sku,stock` and rows `X,0` and `Y,12`. Pass that same file to the reader and verify it returns X with zero units and Y with twelve units, with neither row flagged as missing data. Evidence pending.\n\nRequire contract and integration tests, CI, review, and risk-appropriate security checks before delivery.",
+      "actions": [
+        "error",
+        "error"
+      ]
+    }
+  ]
+}
