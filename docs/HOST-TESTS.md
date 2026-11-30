@@ -90,3 +90,11 @@ A December 1 text-only comparison used the earlier accepted and draft CSV contra
 | Accepted inventory records | Preserved zero and twelve units in the reader assertions. | Checked the two inventory records without importing the template example's missing-name rule. |
 
 Both templates elicited the handoff in all three cases on this model. The comparison did not establish an improvement or retest OpenCode with local Qwen3. Each session returned a final answer and emitted two CLI error items. Their details were not retained. There were no recorded tool-call items. The exercise evaluated proposed checks, with no exporter or reader execution.
+
+## OpenCode and Qwen3 with the integration-plan template in the request
+
+Four fresh OpenCode sessions used the same local Qwen3 model and the two CSV contracts from the earlier OpenCode trial. Each temporary project contained the project-local skill, contract and one of the two template revisions. Each prompt included that revision's template text. All four sessions loaded the skill and read the contract. The [answers and tool observations](local-integration-template-trial.json) record one run per condition.
+
+With the previous template, both cases gave the correct readiness decision but omitted a concrete file transfer and comparison. With the revised template, the accepted case connected the exporter, CSV and reader in one row and gave both expected records. It omitted the requested readiness decision and invented a partial digest. The draft correctly withheld readiness but filled all four handoff cells with "Pending". Both revised answers included stray closing tags.
+
+In response, the scaffold now asks for the readiness decision first, directs the author to mark an unavailable digest unverified and distinguishes planned steps from pending observations. These edits postdate the four observations. The trial measured proposed plans, with no application execution or evidence of a reliable improvement across hosts.
