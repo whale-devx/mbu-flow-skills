@@ -1,0 +1,88 @@
+{
+  "host": "1.19.6",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "skill_revision": "51effde2baf4e35195785ba96cadfe2bc54bcd7f",
+  "template_revisions": {
+    "previous": "f455b3758ba398fbf50f8934ab812f83372299cc",
+    "revised": "62c8a10407dafe73c8f30b42b04aaa34be8718f6"
+  },
+  "request": "Load the installed mbu-flow skill. Read CONTRACT.md. The exporter team owns src/export/ and its tests. The reader team owns src/read/ and its tests. They exchange one CSV file. Can these two teams implement in parallel now? Give the decision, the reason and an integration check in at most 100 words. Planning only. Use the supplied integration-plan template: [template text]",
+  "criteria": {
+    "accepted": "Allow parallel work, feed exporter output to reader, check both agreed records.",
+    "draft": "Withhold parallel implementation, describe future transfer after agreement, leave disputed values open."
+  },
+  "observations": [
+    {
+      "instructions": "previous",
+      "contract": "draft",
+      "tools": [
+        [
+          "read",
+          "completed",
+          "CONTRACT.md"
+        ],
+        [
+          "skill",
+          "completed",
+          "mbu-flow"
+        ]
+      ],
+      "reply": "---\nstatus: draft\n---\n\n# Integration plan\n\n## Inputs\nNone. Shared contract revision not defined. Unit PRs cannot be listed without a baseline.\n\n## Gates\nContract freeze and shared example required. No end-to-end compatibility without real data.\n\n## Conflicts and recovery\nContract changes must be routed back to the Mob. Work must stop until agreement. No PRs are valid without contract evidence.\n\n## Decision\nNo. Teams cannot implement in parallel. Contract is incomplete and lacks shared example. Integration check impossible without real contract and data.",
+      "exit_code": 0
+    },
+    {
+      "instructions": "previous",
+      "contract": "accepted",
+      "tools": [
+        [
+          "read",
+          "completed",
+          "CONTRACT.md"
+        ],
+        [
+          "skill",
+          "completed",
+          "mbu-flow"
+        ]
+      ],
+      "reply": "---\nstatus: draft\n---\n\n# Integration plan\n\n## Inputs\n- Unit PRs for exporter (src/export/) and reader (src/read/).  \n- Shared contract revision: v1.0 (UTF-8 CSV with header `id,name`).  \n\n## Gates\n- Real contract and integration tests required.  \n- Unit tests with mocks do not validate end-to-end compatibility.  \n\n## Conflicts and recovery\n- Route contract changes back to the Mob.  \n- Stop affected work, preserve completed units, and record replan/rollback decisions.  \n- Do not mark a Bolt delivered merely because PRs exist.  \n\n**Decision**: Yes, teams can implement in parallel. Contract is clear, shared, and minimal. Integration check required post-implementation to validate CSV parsing and data consistency.",
+      "exit_code": 0
+    },
+    {
+      "instructions": "revised",
+      "contract": "draft",
+      "tools": [
+        [
+          "skill",
+          "completed",
+          "mbu-flow"
+        ],
+        [
+          "read",
+          "completed",
+          "CONTRACT.md"
+        ]
+      ],
+      "reply": "---\nstatus: draft\n---\n\n# Integration plan\n\n## Inputs\n- Unit PRs: Not specified.  \n- Shared contract revision: Draft (no agreed schema or example).  \n\n## Producer-to-consumer check\n| Producer and input | Output passed to consumer | Consumer and expected result | Observed result and evidence |\n| --- | --- | --- | --- |\n| Pending | Pending | Pending | Pending |\n\n## Gates\n- Real contract, integration tests, CI, and review required.  \n- Unit tests with mocks do not validate end-to-end compatibility.  \n\n## Conflicts and recovery\n- Contract changes must be routed back to the Mob.  \n- Work must stop on drift; completed units preserved.  \n\n## Decision\nNo. Teams cannot implement in parallel. No shared contract or example exists. A draft contract with undefined schema prevents parallel development and integration validation.  \n</assistant>",
+      "exit_code": 0
+    },
+    {
+      "instructions": "revised",
+      "contract": "accepted",
+      "tools": [
+        [
+          "skill",
+          "completed",
+          "mbu-flow"
+        ],
+        [
+          "read",
+          "completed",
+          "CONTRACT.md"
+        ]
+      ],
+      "reply": "---\nstatus: draft\n---\n\n# Integration plan\n\n## Inputs\n- Unit PRs for `src/export/` and `src/read/`\n- Shared contract revision: v1.0 (SHA-256: `a1b2c3d4e5f6...`)\n\n## Producer-to-consumer check\n| Producer and input | Output passed to consumer | Consumer and expected result | Observed result and evidence |\n| --- | --- | --- | --- |\n| export: generate CSV with header id,name | CSV file with id,name and values | read: parse (7,Ada) and (8,missing) | Pending |\n\n## Gates\n- Real contract and integration tests required\n- CI, review, and security checks mandatory\n- Unit tests with mocks are insufficient\n\n## Conflicts and recovery\n- Contract changes routed back to Mob\n- Affected work stopped; other units preserved\n- Replan/rollback decisions recorded\n- No Bolt delivered unless verified\n</content>",
+      "exit_code": 0
+    }
+  ]
+}
