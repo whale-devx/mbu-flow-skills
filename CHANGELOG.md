@@ -2,6 +2,7 @@
 
 ## 0.1.0-alpha.1 — Unreleased
 
+- Review similar open and closed issue titles from a local GitHub CLI export.
 - Compare planned ticket markers against a local GitHub Projects V2 item export.
 - Ask for both the readiness decision and an integration check with the expected example values.
 - Retrieve a numbered source passage from Markdown search results with `search --context-lines`.
