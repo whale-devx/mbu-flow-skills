@@ -2,6 +2,8 @@
 
 ## 0.1.0-alpha.1 — Unreleased
 
+- Report disabled ticket writes or a repository outside the allowlist before retrieving live credentials.
+
 - Search a selected project Markdown document with numbered source passages using `search --document`.
 
 - Distinguish planned handoff steps, readiness and unverified digests in the integration-plan scaffold.
