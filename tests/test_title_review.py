@@ -38,6 +38,17 @@ class TitleReviewTests(unittest.TestCase):
         self.assertEqual(ticket["candidates"][0]["shared_terms"], ["implement", "part1"])
         self.assertFalse((self.root / ".mbu-flow/local").exists())
 
+    def test_thai_tone_marks_distinguish_closed_issue_titles(self):
+        plan = self.root / ".mbu-flow/plan.yaml"
+        plan.write_text(plan.read_text(encoding="utf-8").replace("Implement part1", "ป่า"),
+                        encoding="utf-8")
+        result = self.review([self.issue(1, "ป้า"), self.issue(2, "[U002] ป่า")])
+        self.assertEqual(result.returncode, 0, result.stderr)
+        ticket = json.loads(result.stdout)["tickets"][0]
+        self.assertEqual(ticket["overlapping_titles"], 1)
+        self.assertEqual(ticket["candidates"][0]["number"], 2)
+        self.assertEqual(ticket["candidates"][0]["shared_terms"], ["ป่า"])
+
     def test_empty_export_and_invalid_inputs(self):
         self.assertEqual(json.loads(self.review([]).stdout)["tickets"][0]["candidates"], [])
         issue = self.issue(1, "Example")

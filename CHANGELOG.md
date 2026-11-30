@@ -2,6 +2,7 @@
 
 ## 0.1.0-alpha.1 — Unreleased
 
+- Preserve combining marks, including Thai tone marks, when comparing issue titles.
 - Match canonically equivalent Unicode in local knowledge search and preserve physical Markdown lines in excerpts.
 
 - Report the exported board status of matched project issues and reject duplicate issue identities in a board snapshot.

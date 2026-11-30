@@ -12,7 +12,17 @@ from core import FlowError, repo_name, ticket_payloads
 def title_terms(title: str) -> set[str]:
     normalized = unicodedata.normalize("NFKC", title).casefold()
     normalized = re.sub(r"^\s*\[u[0-9]+\]\s*", "", normalized)
-    return set(re.findall(r"[^\W_]+", normalized))
+    terms = set()
+    word = []
+    for char in normalized:
+        if char.isalnum() or (word and unicodedata.category(char).startswith("M")):
+            word.append(char)
+        elif word:
+            terms.add("".join(word))
+            word.clear()
+    if word:
+        terms.add("".join(word))
+    return terms
 
 
 def review_titles(plan: dict, path: Path) -> dict:
