@@ -11,7 +11,8 @@ List independent units, shared baseline, resource budget and concurrency limit.
 Record design decisions and operator approvals required by policy.
 
 ## Integration gate
-Define the verification needed for delivery, not only individual unit completion.
+Link the integration plan. Name the Bolt owner who will run the real handoff and
+record the comparison against the approved contract.
 
 ## Handoff
 Link PRs, integration evidence, outstanding risks, rollback and verified learnings.
