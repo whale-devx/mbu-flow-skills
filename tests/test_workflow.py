@@ -379,6 +379,20 @@ class WorkflowTests(unittest.TestCase):
         self.assertIn("frozen record", result[0]["excerpt"])
         self.assertEqual(mbu.search_notes(self.root / "docs" / "..", "frozen record", 1), result)
 
+    def test_search_preserves_original_multilingual_text_for_equivalent_unicode(self):
+        raw_line = "มติ\u2028中文：采用 cafe\u0301"
+        (self.root / "docs" / "decision.md").write_text("intro\n" + raw_line, encoding="utf-8")
+        cli = [sys.executable, str(SKILL / "scripts/mbu.py"), "search", "--root", str(self.root),
+               "--context-lines", "0", "--query"]
+        for query in ("CAFÉ", "cafe\u0301", "มติ", "采用"):
+            with self.subTest(query=query):
+                row, = json.loads(subprocess.check_output([*cli, query]))
+                self.assertEqual(row["path"], "docs/decision.md")
+                self.assertEqual(row["score"], 1)
+                self.assertEqual(row["excerpt"], raw_line)
+                self.assertEqual(row["passage"], {"start_line": 2, "match_line": 2,
+                                                  "end_line": 2, "text": raw_line})
+
     def test_search_passage_uses_physical_source_lines_and_preserves_default_results(self):
         note = self.root / "docs" / "release.md"
         note.write_bytes("anchor\u2028continued\r\nBefore\r\nAnchor policy\r\nAfter\r\nAnchor policy\r\n".encode())

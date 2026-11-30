@@ -18,6 +18,9 @@ Each result keeps its path, score and excerpt. With `--context-lines`, the optio
 `passage` field gives the first source line matching the most distinct query terms,
 plus up to 0–5 lines on either side. `start_line`, `match_line` and `end_line` are
 one-based and inclusive. A file that matches only by path has a null passage.
+Search compares canonically equivalent Unicode spellings in both paths and
+note text. Excerpts and passages retain the original spelling and physical
+source lines, including when one line mixes Thai, Chinese and Latin text.
 
 Save reusable facts, sources, decisions and actual verification. Do not persist hidden
 reasoning, credentials, whole chat transcripts or speculative findings as established facts.
