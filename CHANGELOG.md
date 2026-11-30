@@ -2,6 +2,8 @@
 
 ## 0.1.0-alpha.1 — Unreleased
 
+- Retrieve a numbered source passage from Markdown search results with `search --context-lines`.
+
 - Reject non-finite numbers in the example archive before emitting JSON Lines and cover Unicode line separators in its isolated round-trip test.
 
 - Check staged paths against unit ownership before committing with `check-changes --staged`.

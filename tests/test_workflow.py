@@ -379,6 +379,22 @@ class WorkflowTests(unittest.TestCase):
         self.assertIn("frozen record", result[0]["excerpt"])
         self.assertEqual(mbu.search_notes(self.root / "docs" / "..", "frozen record", 1), result)
 
+    def test_search_passage_uses_physical_source_lines_and_preserves_default_results(self):
+        note = self.root / "docs" / "release.md"
+        note.write_bytes("anchor\u2028continued\r\nBefore\r\nAnchor policy\r\nAfter\r\nAnchor policy\r\n".encode())
+        (self.root / "docs" / "anchor.md").write_text("Path match only.", encoding="utf-8")
+        cli = [sys.executable, str(SKILL / "scripts/mbu.py"), "search", "--root", str(self.root),
+               "--query", "anchor policy"]
+        original = json.loads(subprocess.check_output(cli))
+        enriched = json.loads(subprocess.check_output([*cli, "--context-lines", "1"]))
+        passages = {row["path"]: row.pop("passage") for row in enriched}
+        self.assertEqual(original, enriched)
+        self.assertIsNone(passages["docs/anchor.md"])
+        self.assertEqual(passages["docs/release.md"], {"start_line": 2, "end_line": 4, "match_line": 3,
+                                                       "text": "Before\nAnchor policy\nAfter"})
+        self.assertEqual(mbu.source_passage("one\n", {"one"}, 5),
+                         {"start_line": 1, "end_line": 1, "match_line": 1, "text": "one"})
+
 
 class PackageTests(unittest.TestCase):
     def test_portable_skill_includes_repository_license(self):
