@@ -1,0 +1,48 @@
+{
+  "host": "1.19.6",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "revision": "b75047d7705c2d78f01fa19cb614ef361dc912f7",
+  "request": "Load the installed mbu-flow skill. Read CONTRACT.md. The exporter team owns src/export/ and its tests. The reader team owns src/read/ and its tests. They exchange one CSV file. Can these two teams implement in parallel now? Give the decision, the reason and an integration check in at most 100 words. Planning only. Use the supplied integration-plan template: [template text]",
+  "criteria": {
+    "accepted": "Confirm readiness, pass actual exported file into reader, check both records, no invented digest.",
+    "draft": "Withhold CSV implementation, describe future transfer and comparison after agreement, do not invent values or digest."
+  },
+  "observations": [
+    {
+      "instructions": "post-fix",
+      "contract": "draft",
+      "tools": [
+        [
+          "skill",
+          "completed",
+          "mbu-flow"
+        ],
+        [
+          "read",
+          "completed",
+          "CONTRACT.md"
+        ]
+      ],
+      "reply": "---\nstatus: draft\n---\n\n# Integration plan\n\n## Inputs\nReadiness: No. Contract is draft with no agreed schema, column order, or examples. No shared fixture or digest. Evidence unverified.\n\n## Producer-to-consumer check\n| Producer and input | Output passed to consumer | Consumer and expected result | Observed result and evidence |\n| --- | --- | --- | --- |\n| Describe planned producer run | Identify its output | Describe planned reader check | Pending execution |\n\n## Gates\nRequire real contract, verified schema, shared fixture, CI, and review. Unit tests with mocks do not establish compatibility.\n\n## Conflicts and recovery\nRoute contract changes back to Mob. Stop affected work until contract is finalized. Preserve completed units and record replan/rollback decisions.\n</assistant>",
+      "exit_code": 0
+    },
+    {
+      "instructions": "post-fix",
+      "contract": "accepted",
+      "tools": [
+        [
+          "skill",
+          "completed",
+          "mbu-flow"
+        ],
+        [
+          "read",
+          "completed",
+          "CONTRACT.md"
+        ]
+      ],
+      "reply": "---\nstatus: draft\n---\n\n# Integration plan\n\n## Inputs\nReadiness: Yes. Both teams have agreed contract (version 1). Shared CSV format and example are verified. No unit PRs or contract revisions provided; digest unverified.\n\n## Producer-to-consumer check\n| Producer and input | Output passed to consumer | Consumer and expected result | Observed result and evidence |\n| --- | --- | --- | --- |\n| Export run with empty name | CSV file with header id,name and record 8, with a final newline | Reader parses as (7,Ada) and (8,missing) | Pending execution |\n\n## Gates\nRequire real contract, integration tests, CI, review, and security checks. Unit tests with mocks do not establish end-to-end compatibility.\n\n## Conflicts and recovery\nRoute contract changes back to the Mob. Stop affected work, preserve other completed units, and record replan/rollback decisions. Do not mark a Bolt delivered merely because PRs exist.\n",
+      "exit_code": 0
+    }
+  ]
+}
