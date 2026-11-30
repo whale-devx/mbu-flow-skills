@@ -7,7 +7,7 @@ are baselined; roadmap rows are not falsely advertised as immediately parallel t
 | Phase | Target | Current state |
 | --- | --- | --- |
 | MVP | Portable skill, adaptive PRD/design, independent unit planning, autonomous GitHub ticket creation | Alpha implementation; helper tests are offline; live acceptance remains separate |
-| V1 | Executable contract validation, ownership enforcement against diffs, Projects V2, semantic duplicate review, richer retrieval | Committed-diff path checks, static plan validation, offline Projects V2 item matching with exported status, title-overlap review, exact dedup and lexical search implemented; remainder planned |
+| V1 | Executable contract validation, ownership enforcement against diffs, Projects V2, semantic duplicate review, richer retrieval | Committed-diff path checks, static plan validation, offline Projects V2 item matching with exported status, title-overlap review preserving Unicode combining marks, exact dedup and lexical search implemented; remainder planned |
 | V2 | Durable runtime, parallel agent dispatch, worktrees, PR/CI synchronization, distributed recovery | Planned |
 | V3 | Jira, conflict-aware bidirectional sync, Obsidian Bases/Canvas, change impact analysis | Planned |
 | V4 | More tracker/harness adapters, governance, observability, production hardening | Planned |
