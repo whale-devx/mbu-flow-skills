@@ -78,3 +78,15 @@ The revision asks for producer output, consumer behavior and an expected result.
 On 30 November 2026 four new local OpenCode sessions repeated the same request and two contracts, once per instruction version and contract. Every session read the contract and loaded the project skill. The candidate explicitly asked for a readiness decision and a check using producer output, the actual consumer and agreed example values.
 
 For the accepted contract, the baseline identified missing-value parsing but gave no example values and described code ownership as identical. The candidate identified the exporter format and both expected reader results, including the missing name for record 8. It described the two endpoints separately and did not explicitly say to pass the exporter's file to the reader. For the draft contract both versions withheld parallel implementation and omitted the future integration procedure. Neither trial executed application code. The [four complete answers](opencode-contract-trial.json) cover one draw per condition on this model.
+
+## Does the integration-plan template change the proposed CSV check?
+
+A December 1 text-only comparison used the earlier accepted and draft CSV contracts and a third approved inventory contract with different fields. Each contract received one fresh Codex CLI session per template revision. The request, instruction, model and contract were held constant within each pair. The template was supplied as text. See the [requests, revision IDs, criteria and six answers](integration-template-trial.json).
+
+| Contract | Earlier template | Revised template |
+| --- | --- | --- |
+| Accepted name records | Passed the exporter's file to the reader and checked both agreed records. | Also named the same file and both expected records. Marked evidence pending. |
+| Draft | Deferred CSV implementation and described passing the actual file after agreement. Kept the missing-value rule open. | Deferred CSV-dependent work, allowed contract-independent work and described the future transfer and comparison. |
+| Accepted inventory records | Preserved zero and twelve units in the reader assertions. | Checked the two inventory records without importing the template example's missing-name rule. |
+
+Both templates elicited the handoff in all three cases on this model. The comparison did not establish an improvement or retest OpenCode with local Qwen3. Each session returned a final answer and emitted two CLI error items. Their details were not retained. There were no recorded tool-call items. The exercise evaluated proposed checks, with no exporter or reader execution.
