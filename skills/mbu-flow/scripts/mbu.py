@@ -9,6 +9,7 @@ import shutil
 import sqlite3
 import subprocess
 import sys
+import unicodedata
 from pathlib import Path
 
 try:
@@ -60,13 +61,17 @@ def scaffold(root: Path, profile: str, repository: str | None) -> dict:
     return result
 
 
+def search_text(text: str) -> str:
+    return unicodedata.normalize("NFC", unicodedata.normalize("NFD", text).casefold())
+
+
 def source_passage(body: str, terms: set[str], context_lines: int) -> dict | None:
     # read_text normalizes CRLF and CR. Other Unicode separators are part of the source line.
     lines = body.removesuffix("\n").split("\n")
     best = 0
     anchor = 0
     for index, line in enumerate(lines):
-        folded = line.casefold()
+        folded = search_text(line)
         count = sum(term in folded for term in terms)
         if count > best:
             anchor, best = index, count
@@ -80,7 +85,7 @@ def source_passage(body: str, terms: set[str], context_lines: int) -> dict | Non
 
 def search_notes(root: Path, query: str, limit: int, context_lines: int | None = None) -> list[dict]:
     root = root.resolve()
-    words = query.casefold().split()
+    words = search_text(query).split()
     results = []
     if not words:
         raise FlowError("Search query must not be empty")
@@ -94,9 +99,14 @@ def search_notes(root: Path, query: str, limit: int, context_lines: int | None =
         if file.stat().st_size > 128_000 or any(p.startswith(".") for p in file.relative_to(docs).parts):
             continue
         body = file.read_text(encoding="utf-8")
-        score = sum((body.casefold().count(word) + 3 * rel.casefold().count(word)) for word in words)
+        folded_body, folded_path = search_text(body), search_text(rel)
+        score = sum(folded_body.count(word) + 3 * folded_path.count(word) for word in words)
         if score:
-            lines = [line for line in body.splitlines() if any(w in line.casefold() for w in words)]
+            lines = []
+            for line in body.split("\n"):
+                folded = search_text(line)
+                if any(word in folded for word in words):
+                    lines.append(line)
             entry = {"path": rel, "score": score, "excerpt": "\n".join(lines)[:600]}
             if context_lines is not None:
                 entry["passage"] = source_passage(body, set(words), context_lines)

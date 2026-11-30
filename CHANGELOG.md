@@ -2,6 +2,8 @@
 
 ## 0.1.0-alpha.1 — Unreleased
 
+- Match canonically equivalent Unicode in local knowledge search and preserve physical Markdown lines in excerpts.
+
 - Report the exported board status of matched project issues and reject duplicate issue identities in a board snapshot.
 - Review similar open and closed issue titles from a local GitHub CLI export.
 - Compare planned ticket markers against a local GitHub Projects V2 item export.
