@@ -98,3 +98,9 @@ Four fresh OpenCode sessions used the same local Qwen3 model and the two CSV con
 With the previous template, both cases gave the correct readiness decision but omitted a concrete file transfer and comparison. With the revised template, the accepted case connected the exporter, CSV and reader in one row and gave both expected records. It omitted the requested readiness decision and invented a partial digest. The draft correctly withheld readiness but filled all four handoff cells with "Pending". Both revised answers included stray closing tags.
 
 In response, the scaffold now asks for the readiness decision first, directs the author to mark an unavailable digest unverified and distinguishes planned steps from pending observations. These edits postdate the four observations. The trial measured proposed plans, with no application execution or evidence of a reliable improvement across hosts.
+
+### Retest after the readiness and digest edit
+
+Two fresh sessions repeated the preceding OpenCode/Qwen3 protocol at revision b75047d. Both loaded the skill, read the contract, and answered the readiness question without inventing a digest. The [complete responses](local-integration-template-retest.json) include the agreed and draft cases.
+
+For the agreed contract, the plan named both expected reader records, but its description of the exported file mentioned only record 8. It acknowledged version 1 and then contradicted itself by saying no revision was provided. For the draft, the plan correctly withheld readiness and left disputed values open, but copied the template prompts into its table instead of describing the future exporter-to-reader transfer. Its final text included a stray closing tag. Both answers reproduced a longer plan despite the request for at most 100 words. These are individual planning observations. No CSV pipeline ran.
