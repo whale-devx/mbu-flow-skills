@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 138" width="760" height="138" role="img" aria-labelledby="title">
+  <title id="title">One contract, two independent units, one integration check</title>
+  <style>
+    .route { animation: trace 1.8s ease-out both; stroke-dasharray: 800 }
+    @keyframes trace { from { stroke-dashoffset: 800 } to { stroke-dashoffset: 0 } }
+    @media (prefers-reduced-motion:reduce) { .route { animation: none } }
+  </style>
+  <rect width="760" height="138" fill="#142a36" rx="16"/>
+  <g fill="none" stroke="#8fcfc0" stroke-width="3">
+    <path class="route" d="M130 69h56l64-37h92m-212 37h56l64 37h92m60-74h74l66 37h86m-226 37h74l66-37h86"/>
+    <rect x="46" y="42" width="84" height="54" rx="8"/><rect x="342" y="13" width="60" height="38" rx="6"/><rect x="342" y="87" width="60" height="38" rx="6"/>
+    <circle cx="652" cy="69" r="24"/><path d="m641 69 8 8 15-17"/>
+  </g>
+  <g fill="#e5f7f0" font-family="monospace" font-size="16" text-anchor="middle"><text x="88" y="75">Mob</text><text x="372" y="38">U001</text><text x="372" y="112">U002</text></g>
+</svg>

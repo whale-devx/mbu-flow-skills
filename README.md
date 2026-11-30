@@ -1,12 +1,12 @@
 # MBUFlow
 
-**Mob, Bolt & Unit workflows for AI agents.**
-
-Plan independently. Build in parallel. Deliver with evidence.
+**English** · [ไทย](README.th.md) · [简体中文](README.zh-CN.md)
 
 MBUFlow turns product intent into PRDs, designs, frozen contracts and independent Units of
 Work. Its portable `mbu-flow` skill guides the agent; an optional local helper validates
 plans and creates GitHub Issues under an operator-approved policy.
+
+![A frozen contract feeds two independent units that meet at an integration check.](docs/assets/unit-flow.svg)
 
 > **0.1.0-alpha.1 — foundation, not a production orchestration service.**
 > The helper does not spawn agents, execute arbitrary test commands, sync Jira/Projects,
@@ -27,7 +27,7 @@ flowchart LR
 
 ## Install the skill
 
-Once this branch is merged into the default branch:
+Run this command from the project where you want to use MBUFlow.
 
 ```bash
 npx skills add whale-devx/mbu-flow-skills --skill mbu-flow
