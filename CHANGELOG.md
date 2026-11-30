@@ -2,6 +2,7 @@
 
 ## 0.1.0-alpha.1 — Unreleased
 
+- Report the exported board status of matched project issues and reject duplicate issue identities in a board snapshot.
 - Review similar open and closed issue titles from a local GitHub CLI export.
 - Compare planned ticket markers against a local GitHub Projects V2 item export.
 - Ask for both the readiness decision and an integration check with the expected example values.

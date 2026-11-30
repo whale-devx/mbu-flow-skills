@@ -45,11 +45,22 @@ class ProjectItemsTests(unittest.TestCase):
         self.assertNotIn("Edited issue body", result.stdout)
         self.assertFalse((self.root / ".mbu-flow/local").exists())
 
+    def test_reports_only_exported_board_status_on_matched_tickets(self):
+        items = [{"id": "I1", "status": "รอตรวจ", "content": dict(self.issue, state="CLOSED")},
+                 {"id": "I2", "status": None, "content": dict(self.issue, number=8, body=self.tickets[1]["marker"])}]
+        result = self.run_snapshot(items)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        rows = json.loads(result.stdout)["tickets"]
+        self.assertEqual(rows[0]["match"]["project_status"], "รอตรวจ")
+        self.assertNotIn("project_status", rows[1]["match"])
+
     def test_rejects_incomplete_unreadable_and_ambiguous_snapshots(self):
         item = {"id": "I1", "content": self.issue}
         for items, total in [([item], 2), ([item, item], 2), ([item, dict(item, id="I2")], 2),
                              ([{"id": "I1", "content": {"type": "Redacted"}}], 1),
-                             ([dict(item, content=dict(self.issue, body=None))], 1)]:
+                             ([dict(item, content=dict(self.issue, body=None))], 1),
+                             ([dict(item, status={"name": "Done"})], 1),
+                             ([item, {"id": "I2", "content": dict(self.issue, body=self.tickets[1]["marker"])}], 2)]:
             with self.subTest(items=items, total=total):
                 result = self.run_snapshot(items, total)
                 self.assertEqual(result.returncode, 2)
