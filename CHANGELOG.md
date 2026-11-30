@@ -1,7 +1,8 @@
 # Changelog
 
-## 0.1.0-alpha.1 — Unreleased
+## 0.1.0-alpha.1 â€” Unreleased
 
+- Scaffold the producer-to-consumer handoff, expected result and pending evidence in integration plans.
 - Preserve combining marks, including Thai tone marks, when comparing issue titles.
 - Match canonically equivalent Unicode in local knowledge search and preserve physical Markdown lines in excerpts.
 
