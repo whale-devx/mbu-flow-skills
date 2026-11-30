@@ -331,6 +331,22 @@ class WorkflowTests(unittest.TestCase):
                 self.assertEqual(mbu.main(["tickets", "--root", str(self.root), "--auth", "gh"]), 0)
         self.assertFalse(json.loads(output.getvalue())["network_used"])
 
+    def test_cli_denied_apply_skips_credentials_and_journal(self):
+        config = self.root / ".mbu-flow"
+        config.mkdir()
+        (config / "plan.yaml").write_text(yaml.safe_dump(self.plan), encoding="utf-8")
+        for enabled, repos, reason in ((False, ["example/project"], "disabled"),
+                                       (True, ["other/project"], "allowlist")):
+            with self.subTest(reason=reason):
+                self.policy["autonomy"]["enabled"] = enabled
+                self.policy["scope"]["repositories"] = repos
+                (config / "policy.yaml").write_text(yaml.safe_dump(self.policy), encoding="utf-8")
+                with patch("mbu.github_token", side_effect=AssertionError("credential accessed")), \
+                     patch("ticketing.journal", side_effect=AssertionError("journal opened")), \
+                     contextlib.redirect_stderr(io.StringIO()) as error:
+                    self.assertEqual(mbu.main(["tickets", "--root", str(self.root), "--apply", "--auth", "gh"]), 2)
+                self.assertIn(reason, json.loads(error.getvalue())["error"])
+
     def test_gh_auth_targets_github_com_and_discards_diagnostics(self):
         with patch("mbu.os.get_exec_path", return_value=[str(self.root.resolve())]), \
              patch("mbu.shutil.which", return_value=str(self.root / "gh")), \

@@ -132,13 +132,18 @@ def audit(connection: sqlite3.Connection, key: str, event: str) -> None:
     connection.execute("INSERT INTO audit VALUES (?, ?, ?)", (datetime.now(timezone.utc).isoformat(), key, event))
 
 
-def apply_tickets(plan: dict, policy: dict, root: Path, client: Any) -> list[dict]:
-    validate_plan(plan, policy, root)
+def approved_write_repository(plan: dict, policy: dict) -> str:
     if not policy["autonomy"]["enabled"]:
         raise FlowError("Autonomous writes are disabled; obtain an operator-approved policy")
     repository = repo_name(plan["repository"])
     if repository not in {repo_name(r) for r in policy["scope"]["repositories"]}:
         raise FlowError("Repository is not in the approved allowlist")
+    return repository
+
+
+def apply_tickets(plan: dict, policy: dict, root: Path, client: Any) -> list[dict]:
+    validate_plan(plan, policy, root)
+    repository = approved_write_repository(plan, policy)
     desired = ticket_payloads(plan)
     intent = fingerprint([repository, plan["project_id"], plan["intent_id"]])
     results = []

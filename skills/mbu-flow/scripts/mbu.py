@@ -21,7 +21,7 @@ from changes import check_changes
 from core import FlowError, load_yaml, repo_name, safe_path, ticket_payloads, validate_plan
 from title_review import review_titles
 from project_items import project_tickets
-from ticketing import GitHubClient, apply_tickets, reconcile
+from ticketing import GitHubClient, apply_tickets, approved_write_repository, reconcile
 
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
 PROFILES = {
@@ -210,9 +210,11 @@ def main(argv: list[str] | None = None) -> int:
             elif not args.apply and not args.check:
                 output = {"mode": "offline-preview", "network_used": False, "tickets": ticket_payloads(plan)}
             else:
+                if args.apply:
+                    approved_write_repository(plan, policy)
                 token = github_token(args.auth)
                 if args.apply and not token:
-                    raise FlowError("Set MBUFLOW_GITHUB_TOKEN through your trusted secret manager; do not put it in files")
+                    raise FlowError("Use --auth gh with an existing github.com login or provide MBUFLOW_GITHUB_TOKEN through your secret manager")
                 client = GitHubClient(token)
                 output = (apply_tickets(plan, policy, root, client) if args.apply
                           else reconcile(ticket_payloads(plan), client.list_issues(plan["repository"])))
