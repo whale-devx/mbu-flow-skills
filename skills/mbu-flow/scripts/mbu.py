@@ -18,6 +18,7 @@ except ImportError:
 
 from changes import check_changes
 from core import FlowError, load_yaml, repo_name, safe_path, ticket_payloads, validate_plan
+from title_review import review_titles
 from project_items import project_tickets
 from ticketing import GitHubClient, apply_tickets, reconcile
 
@@ -160,6 +161,7 @@ def main(argv: list[str] | None = None) -> int:
             sub.add_argument("--auth", choices=("env", "gh"), default="env",
                              help="Credential source for live GitHub operations (default: env)")
             mode = sub.add_mutually_exclusive_group()
+            mode.add_argument("--review-titles", metavar="FILE", help="Review similar titles in a local gh issue list export")
             mode.add_argument("--check", action="store_true", help="Read GitHub and reconcile; no remote writes")
             mode.add_argument("--apply", action="store_true", help="Create missing tickets under approved policy")
     args = parser.parse_args(argv)
@@ -183,6 +185,8 @@ def main(argv: list[str] | None = None) -> int:
                 output = check_changes(root, plan, args.unit, args.base, "HEAD" if args.head is None else args.head)
                 print(json.dumps(output, indent=2))
                 return 0 if output["within_scope"] else 1
+            elif args.review_titles is not None:
+                output = review_titles(plan, safe_path(root, args.review_titles, file=True))
             elif not args.apply and not args.check:
                 output = {"mode": "offline-preview", "network_used": False, "tickets": ticket_payloads(plan)}
             else:

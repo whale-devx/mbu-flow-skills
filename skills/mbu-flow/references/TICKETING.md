@@ -30,6 +30,19 @@ Identity is derived from repository + project + intent + unit + ticket key, not 
 Exact markers and same-title checks are NOT semantic duplicate detection. Review similar
 existing issues during planning. Each local intent has a cumulative ticket quota.
 
+## Review similar issues before creating tickets
+
+From the target repository, save an issue list in an existing ignored directory and run the offline comparison:
+
+```sh
+gh issue list --state all --limit 500 --json number,title,state,url > .mbu-flow/local/issues.json
+python <skill>/scripts/mbu.py tickets --root . --review-titles .mbu-flow/local/issues.json
+```
+
+Each planned ticket shows up to five open or closed issues with overlapping title words. Results include the shared words and a link for review. Ranking uses shared words divided by the union of words, after Unicode normalization, case folding and removal of a leading numeric Unit label. Equal scores use ascending issue number. Review the issue body and acceptance criteria before deciding whether the scope is already covered.
+
+The report covers only the supplied rows. An export limit, different terminology or languages without explicit word boundaries can hide related issues. An empty candidate list is not evidence that a ticket is new. This command reads no credential and makes no reuse or creation decision.
+
 ## Journal, retries and concurrency
 
 `.mbu-flow/local/tickets.sqlite3` records identity, payload fingerprint, outcome and minimal
