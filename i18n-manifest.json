@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "source_language": "en",
+  "navigation_labels": {
+    "en": "English",
+    "th": "ไทย",
+    "zh-CN": "简体中文"
+  },
+  "translations": [
+    {
+      "source": "README.md",
+      "target": "README.th.md",
+      "language": "th",
+      "source_sha256": "e29283dd443c5e0a5ee930eb5ac71724dcbe351a17392dc738cb6f7876e82b6a",
+      "target_sha256": "6b8bdf78a838cc81b89b8e026feedfb088612eca9b679e76e504a4274f2458af"
+    },
+    {
+      "source": "README.md",
+      "target": "README.zh-CN.md",
+      "language": "zh-CN",
+      "source_sha256": "e29283dd443c5e0a5ee930eb5ac71724dcbe351a17392dc738cb6f7876e82b6a",
+      "target_sha256": "df3020a99c2bd51e833545279c03b5486d8e79edbc70c6254bdda13106e7c4ac"
+    }
+  ]
+}

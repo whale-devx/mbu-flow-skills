@@ -1,3 +1,7 @@
 # The example plan pins the exact bytes of this contract.
 examples/independent-units/contracts/public.md text eol=lf
 examples/independent-units/contracts/record.py text eol=lf
+
+README.md text eol=lf
+README.th.md text eol=lf
+README.zh-CN.md text eol=lf
