@@ -14,6 +14,12 @@ To cite a decision in a plan, ask for its surrounding source lines:
 python skills/mbu-flow/scripts/mbu.py search --root . --query "frozen contract" --context-lines 2
 ```
 
+To search a specific edition of a README or one approved Markdown source elsewhere in the project, pass its project-relative path. The default search covers the documentation directory.
+
+```bash
+python skills/mbu-flow/scripts/mbu.py search --root . --document README.zh-CN.md --query "安装" --context-lines 1
+```
+
 Each result keeps its path, score and excerpt. With `--context-lines`, the optional
 `passage` field gives the first source line matching the most distinct query terms,
 plus up to 0–5 lines on either side. `start_line`, `match_line` and `end_line` are

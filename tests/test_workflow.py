@@ -393,6 +393,21 @@ class WorkflowTests(unittest.TestCase):
                 self.assertEqual(row["passage"], {"start_line": 2, "match_line": 2,
                                                   "end_line": 2, "text": raw_line})
 
+    def test_search_selected_localized_readme(self):
+        for locale, term in (("th", "ติดตั้ง"), ("zh-CN", "安装")):
+            rel = f"README.{locale}.md"
+            (self.root / rel).write_bytes(f"# MBUFlow\n\n{term}\n".encode())
+            self.assertEqual(mbu.search_notes(self.root, term, 5), [])
+            found = mbu.search_notes(self.root, term, 5, 0, rel)
+            self.assertEqual([(r["path"], r["passage"]["match_line"], r["passage"]["text"])
+                              for r in found], [(rel, 3, term)])
+        for rel in (".hidden.md", "settings.json", "large.md"):
+            (self.root / rel).write_bytes(b"x" * (128001 if rel == "large.md" else 1))
+            with self.assertRaises(core.FlowError):
+                mbu.search_notes(self.root, "x", 5, document=rel)
+        with self.assertRaises(core.FlowError):
+            mbu.search_notes(self.root, "x", 5, document="../outside.md")
+
     def test_search_passage_uses_physical_source_lines_and_preserves_default_results(self):
         note = self.root / "docs" / "release.md"
         note.write_bytes("anchor\u2028continued\r\nBefore\r\nAnchor policy\r\nAfter\r\nAnchor policy\r\n".encode())

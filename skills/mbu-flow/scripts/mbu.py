@@ -83,20 +83,29 @@ def source_passage(body: str, terms: set[str], context_lines: int) -> dict | Non
             "text": "\n".join(lines[start:end])}
 
 
-def search_notes(root: Path, query: str, limit: int, context_lines: int | None = None) -> list[dict]:
+def search_notes(root: Path, query: str, limit: int, context_lines: int | None = None,
+                 document: str | None = None) -> list[dict]:
     root = root.resolve()
     words = search_text(query).split()
     results = []
     if not words:
         raise FlowError("Search query must not be empty")
-    docs = safe_path(root, "docs")
-    for file in docs.rglob("*.md"):
+    if document is None:
+        files = safe_path(root, "docs").rglob("*.md")
+    else:
+        selected = safe_path(root, document, file=True)
+        if selected.suffix.lower() != ".md" or any(p.startswith(".") for p in selected.relative_to(root).parts):
+            raise FlowError("Selected document must be a non-hidden Markdown (.md) file")
+        if selected.stat().st_size > 128_000:
+            raise FlowError("Selected document exceeds the 128000-byte search limit")
+        files = (selected,)
+    for file in files:
         rel = file.relative_to(root).as_posix()
         try:
             safe_path(root, rel, file=True)
         except FlowError:
             continue
-        if file.stat().st_size > 128_000 or any(p.startswith(".") for p in file.relative_to(docs).parts):
+        if file.stat().st_size > 128_000 or any(p.startswith(".") for p in file.relative_to(root).parts):
             continue
         body = file.read_text(encoding="utf-8")
         folded_body, folded_path = search_text(body), search_text(rel)
@@ -151,6 +160,7 @@ def main(argv: list[str] | None = None) -> int:
     search = commands.add_parser("search", help="Local lexical Markdown retrieval; no embeddings or network")
     search.add_argument("--root", type=Path, default=Path.cwd())
     search.add_argument("--query", required=True)
+    search.add_argument("--document", help="Search one project-relative Markdown file instead of the docs directory")
     search.add_argument("--limit", type=int, choices=range(1, 21), default=5)
     search.add_argument("--context-lines", type=int, choices=range(0, 6),
                         help="Include a source passage with up to this many lines on each side of the match")
@@ -180,7 +190,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "init":
             output = scaffold(root, args.profile, args.repository)
         elif args.command == "search":
-            output = search_notes(root, args.query, args.limit, args.context_lines)
+            output = search_notes(root, args.query, args.limit, args.context_lines, args.document)
         else:
             plan = load_yaml(safe_path(root, args.plan, file=True))
             policy = load_yaml(safe_path(root, args.policy, file=True))

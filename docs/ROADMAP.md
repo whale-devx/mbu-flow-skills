@@ -15,7 +15,7 @@ are baselined; roadmap rows are not falsely advertised as immediately parallel t
 ## Next acceptance work
 
 V1 knowledge retrieval can now return a [numbered source passage](../skills/mbu-flow/references/KNOWLEDGE.md)
-around a lexical match for citation in plans.
+around a lexical match for citation in plans. Use `search --document` to retrieve a passage from a particular project README or another named Markdown source.
 
 The [Windows project installation and host checks](HOST-TESTS.md) cover the public package, both helper copies and project discovery. Extend the live host matrix and run a controlled
 live GitHub create/repeat/timeout scenario in a disposable repository with explicit authority.
