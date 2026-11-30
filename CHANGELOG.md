@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0-alpha.1 â€” Unreleased
+## 0.1.0-alpha.1 — Unreleased
 
 - Scaffold the producer-to-consumer handoff, expected result and pending evidence in integration plans.
 - Preserve combining marks, including Thai tone marks, when comparing issue titles.
